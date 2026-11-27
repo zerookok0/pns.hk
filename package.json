@@ -1,0 +1,27 @@
+{
+  "name": "pns-hk-clone",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "PNS 香港超市網購復刻站：純靜態 storefront + Cloudflare Pages Functions + /bp 結賬接管包",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/serve.mjs",
+    "serve": "node scripts/serve.mjs",
+    "gen": "node scripts/gen-catalog.mjs",
+    "info": "node scripts/gen-info.mjs",
+    "harvest-src": "node scripts/harvest-real.mjs --resume",
+    "harvest": "node scripts/harvest-images.mjs",
+    "resize": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/resize-images.ps1",
+    "prune-img": "node scripts/prune-img.mjs",
+    "verify": "node scripts/verify-contract.mjs",
+    "e2e": "node scripts/e2e.mjs",
+    "audit": "node scripts/audit-layout.mjs",
+    "mobile": "node scripts/mobile-check.mjs",
+    "shots": "node scripts/shots.mjs",
+    "clean": "node -e \"import('node:fs').then(fs=>fs.rmSync('dist',{recursive:true,force:true}))\""
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

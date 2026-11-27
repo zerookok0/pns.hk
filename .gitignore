@@ -1,0 +1,16 @@
+# 依赖与构建产物
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+
+# 抓取原件（体积大，不入库；img/ 里的成品才入库）
+raw/
+
+# 本地临时
+_recon/
+.shots/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

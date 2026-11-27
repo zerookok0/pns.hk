@@ -1,0 +1,270 @@
+/* =============================================================================
+ * PNS 前端核心：金额、购物车、商品卡、星级、Toast、数据加载
+ * -----------------------------------------------------------------------------
+ * 价格口径（全站唯一）：
+ *   标价 list（仙） = round(原站标价 × 100)
+ *   售价 price（仙） = round(list / 2)   ← 全站 5 折
+ * 任何地方需要金额都调用 PNS.money()，不要自己拼字符串。
+ * ========================================================================== */
+(function () {
+  const PNS = (window.PNS = window.PNS || {});
+  const CFG = window.PNS_CONFIG || {};
+  PNS.cfg = CFG;
+
+  /* ---------------- 金额 ---------------- */
+  /* 原站价格写法：$36.00（不带 HK 前缀，千分位逗号） */
+  PNS.money = (cents) => {
+    const n = Math.round(Number(cents) || 0);
+    const sign = n < 0 ? '-' : '';
+    const abs = Math.abs(n);
+    const yuan = Math.floor(abs / 100);
+    const fen = String(abs % 100).padStart(2, '0');
+    const grouped = String(yuan).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return `${sign}$${grouped}.${fen}`;
+  };
+  /* 需要「HK$」字样的地方（免運費門檻等文案）用这个 */
+  PNS.moneyHK = (cents) => PNS.money(cents).replace(/^(-\?)\$/, '$1HK$');
+  PNS.half = (listCents) => Math.round((Number(listCents) || 0) / 2);
+  PNS.toCents = (hkd) => Math.round((Number(hkd) || 0) * 100);
+
+  /* ---------------- 存储 ---------------- */
+  const readCookie = (name) => {
+    const m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+    return m ? m[1] : '';
+  };
+  PNS.cookie = (name, value, days) => {
+    if (value === undefined) return readCookie(name) ? decodeURIComponent(readCookie(name)) : '';
+    const d = new Date();
+    d.setTime(d.getTime() + (days || 30) * 864e5);
+    document.cookie = `${name}=${encodeURIComponent(value)}; expires=${d.toUTCString()}; path=/; SameSite=Lax`;
+    return value;
+  };
+
+  /* ---------------- 购物车 ---------------- */
+  const CART_KEY = 'pns_cart';
+  const CART_COOKIE = 'pns_cart';
+
+  const normalize = (raw) => {
+    if (!Array.isArray(raw)) return [];
+    return raw
+      .filter((it) => it && (it.id || it.i))
+      .map((it) => ({
+        id: String(it.id || it.i),
+        name: String(it.name || it.n || ''),
+        brand: it.brand || it.b || '',
+        cat: it.cat || it.c || '',
+        qty: Math.max(1, Math.min(99, Number(it.qty || it.q) || 1)),
+        price: Math.max(0, Math.round(Number(it.price || it.p) || 0)),
+        list: Math.max(0, Math.round(Number(it.list || it.l) || 0)),
+        image: it.image || it.g || '',
+      }));
+  };
+
+  const store = {
+    read() {
+      try {
+        const ls = JSON.parse(localStorage.getItem(CART_KEY) || 'null');
+        if (Array.isArray(ls)) return normalize(ls);
+      } catch (e) {}
+      try {
+        return normalize(JSON.parse(readCookie(CART_COOKIE) || '[]'));
+      } catch (e) {
+        return [];
+      }
+    },
+    write(items) {
+      const list = normalize(items);
+      try {
+        localStorage.setItem(CART_KEY, JSON.stringify(list));
+      } catch (e) {}
+      // 服务端 /api/cart 只读 cookie 的紧凑格式
+      const compact = list.map((it) => ({ i: it.id, n: it.name, q: it.qty, p: it.price, l: it.list }));
+      PNS.cookie(CART_COOKIE, JSON.stringify(compact), 30);
+      document.dispatchEvent(new CustomEvent('pns:cart-changed', { detail: { items: list } }));
+      return list;
+    },
+    add(product, qty) {
+      const items = store.read();
+      const id = String(product.id);
+      const found = items.find((it) => it.id === id);
+      if (found) found.qty = Math.min(99, found.qty + (Number(qty) || 1));
+      else
+        items.push({
+          id,
+          name: product.name,
+          brand: product.brand || '',
+          cat: product.cat || '',
+          qty: Math.max(1, Math.min(99, Number(qty) || 1)),
+          price: Number(product.price) || 0,
+          list: Number(product.list) || (Number(product.price) || 0) * 2,
+          image: product.image || '',
+        });
+      return store.write(items);
+    },
+    setQty(id, qty) {
+      const items = store.read();
+      const it = items.find((x) => x.id === String(id));
+      if (!it) return items;
+      const q = Math.max(0, Math.min(99, Number(qty) || 0));
+      if (q === 0) return store.write(items.filter((x) => x.id !== String(id)));
+      it.qty = q;
+      return store.write(items);
+    },
+    remove(id) {
+      return store.write(store.read().filter((x) => x.id !== String(id)));
+    },
+    clear() {
+      return store.write([]);
+    },
+    count() {
+      return store.read().reduce((n, it) => n + it.qty, 0);
+    },
+    subtotal() {
+      return store.read().reduce((n, it) => n + it.price * it.qty, 0);
+    },
+    listTotal() {
+      return store.read().reduce((n, it) => n + (it.list || it.price * 2) * it.qty, 0);
+    },
+  };
+  PNS.cart = store;
+
+  /* ---------------- 角标同步 ---------------- */
+  PNS.syncCartBadge = () => {
+    const n = store.count();
+    document.querySelectorAll('[data-pns-cart-count]').forEach((el) => {
+      el.textContent = String(n);
+      el.style.display = n > 0 ? 'flex' : 'none';
+    });
+    return n;
+  };
+  document.addEventListener('pns:cart-changed', () => PNS.syncCartBadge());
+
+  /* ---------------- Toast ---------------- */
+  let toastTimer = null;
+  PNS.toast = (msg) => {
+    let el = document.querySelector('.pns-toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.className = 'pns-toast';
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('on'), 2200);
+  };
+
+  /* ---------------- 星级 ---------------- */
+  const STAR =
+    '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.2-5.9 3.2 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>';
+  PNS.stars = (rating) => {
+    const n = Math.max(0, Math.min(5, Math.round(Number(rating) || 0)));
+    return `<span class="pns-stars" aria-label="評分 ${Number(rating).toFixed(1)}">${STAR.repeat(n)}</span>`;
+  };
+
+  /* ---------------- 徽标 ---------------- */
+  const BADGE_TEXT = {
+    'free-ship': '免運費',
+    'same-day': '當日送',
+    pickup: '可自取',
+    hot: '熱賣',
+    new: '新品',
+    low: '低庫存',
+  };
+  const badgeHtml = (p) => {
+    const out = ['<span class="pns-badge off">半價</span>'];
+    if (p.badges && p.badges.includes('hot')) out.push('<span class="pns-badge hot">熱賣</span>');
+    if (p.badges && p.badges.includes('low')) out.push('<span class="pns-badge low">低庫存</span>');
+    return `<div class="pns-card-badges">${out.join('')}</div>`;
+  };
+
+  /* ---------------- 商品卡 ---------------- */
+  PNS.card = (p, opts) => {
+    const o = opts || {};
+    const href = `/product?id=${encodeURIComponent(p.id)}`;
+    const stockPct = Math.max(6, Math.min(100, Math.round((Number(p.stock || 0) / 260) * 100)));
+    const promoPct = p.promo ? Math.round(((p.promo.total - p.promo.left) / p.promo.total) * 100) : 0;
+    return `<article class="pns-card" data-id="${p.id}">
+  <a class="pns-card-media" href="${href}" aria-label="${esc(p.name)}">
+    <img src="${p.image}" alt="${esc(p.name)}" loading="lazy" width="300" height="300">
+    ${badgeHtml(p)}
+  </a>
+  <div class="pns-card-body">
+    <span class="pns-card-brand">${esc(p.brand || '')}</span>
+    <a class="pns-card-name" href="${href}">${esc(p.name)}</a>
+    <div class="pns-card-rate">${PNS.stars(p.rating)}<span>${Number(p.rating).toFixed(1)}（${p.reviews}）</span></div>
+    <div class="pns-price-row">
+      <span class="pns-price">${PNS.money(p.price)}</span>
+      <span class="pns-price-list">${PNS.money(p.list)}</span>
+    </div>
+    ${
+      p.promo
+        ? `<div class="pns-stock"><span>已搶 ${promoPct}%</span><span class="pns-bar"><i style="width:${promoPct}%"></i></span></div>`
+        : `<div class="pns-stock"><span>庫存 ${p.stock}</span><span class="pns-bar stock"><i style="width:${stockPct}%"></i></span></div>`
+    }
+    <button class="pns-card-add ${p.stock <= 0 ? 'sold' : ''}" data-add="${p.id}" ${
+      p.stock <= 0 ? 'disabled' : ''
+    }>${p.stock <= 0 ? '暫時售罄' : '加入購物車'}</button>
+  </div>
+</article>`;
+  };
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+  PNS.esc = esc;
+
+  /* ---------------- 加购（含像素） ---------------- */
+  PNS.addToCart = (product, qty) => {
+    if (!product) return;
+    store.add(product, qty || 1);
+    PNS.toast(`已加入購物車：${product.name}`);
+    try {
+      PNS.pixel && PNS.pixel.addToCart && PNS.pixel.addToCart(product, qty || 1);
+    } catch (e) {}
+  };
+
+  /* 全局委托：任何 [data-add] 都可加购 */
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-add]');
+    if (!btn) return;
+    e.preventDefault();
+    const id = btn.getAttribute('data-add');
+    const holder = PNS._byId || {};
+    const p = holder[id];
+    if (p) PNS.addToCart(p, 1);
+  });
+
+  /* ---------------- 数据加载 ---------------- */
+  const cache = new Map();
+  PNS.loadJSON = (url) => {
+    if (cache.has(url)) return cache.get(url);
+    const pr = fetch(url, { credentials: 'same-origin' })
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null);
+    cache.set(url, pr);
+    return pr;
+  };
+
+  PNS.byId = (list) => {
+    const map = PNS._byId || (PNS._byId = {});
+    (list || []).forEach((p) => (map[String(p.id)] = p));
+    return map;
+  };
+
+  /* ---------------- URL 工具 ---------------- */
+  PNS.qs = (k) => new URLSearchParams(location.search).get(k) || '';
+  PNS.param = (k, v) => {
+    const u = new URL(location.href);
+    if (v == null) u.searchParams.delete(k);
+    else u.searchParams.set(k, v);
+    return u.toString();
+  };
+
+  /* ---------------- 启动 ---------------- */
+  PNS.syncCartBadge();
+})();

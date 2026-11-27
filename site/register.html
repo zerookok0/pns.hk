@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>登記成為會員｜PNS 網購</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/base.css">
+  <script defer src="/assets/config.js"></script>
+  <script defer src="/assets/app.js"></script>
+  <script defer src="/assets/layout.js"></script>
+  <script defer src="/assets/pixel.js"></script>
+  <script defer src="/assets/auth.js"></script>
+</head>
+<body data-page="register">
+  <div id="pns-header"></div>
+  <main class="pns-wrap">
+    <div style="max-width:620px;margin:26px auto 50px">
+      <div class="pns-panel">
+        <h2 style="font-size:20px">登記成為會員</h2>
+        <div class="hint">登記即享：全站 5 折、買滿 HK$399 免運費、門市自取、會員專屬優惠。</div>
+        <form id="pns-register-form" novalidate>
+          <div class="pns-row-2" style="margin-bottom:12px">
+            <div class="pns-field">
+              <label for="pns-reg-name">姓名 *</label>
+              <input id="pns-reg-name" autocomplete="name" placeholder="陳大文">
+            </div>
+            <div class="pns-field">
+              <label for="pns-reg-phone">手機號碼 *</label>
+              <input id="pns-reg-phone" type="tel" autocomplete="tel" placeholder="9123 4567">
+            </div>
+          </div>
+          <div class="pns-field" style="margin-bottom:12px">
+            <label for="pns-reg-email">電郵 *</label>
+            <input id="pns-reg-email" type="email" autocomplete="email" placeholder="you@example.com">
+          </div>
+          <div class="pns-row-2" style="margin-bottom:12px">
+            <div class="pns-field">
+              <label for="pns-reg-password">密碼 *（最少 6 位）</label>
+              <input id="pns-reg-password" type="password" autocomplete="new-password" placeholder="••••••">
+            </div>
+            <div class="pns-field">
+              <label for="pns-reg-password2">確認密碼 *</label>
+              <input id="pns-reg-password2" type="password" autocomplete="new-password" placeholder="••••••">
+            </div>
+          </div>
+          <div class="pns-row-2" style="margin-bottom:12px">
+            <div class="pns-field">
+              <label for="pns-reg-district">送貨地區</label>
+              <select id="pns-reg-district">
+                <option>中西區</option><option>灣仔區</option><option>東區</option><option>南區</option>
+                <option>油尖旺區</option><option>深水埗區</option><option>九龍城區</option><option>黃大仙區</option>
+                <option>觀塘區</option><option>葵青區</option><option>荃灣區</option><option>屯門區</option>
+                <option>元朗區</option><option>北區</option><option>大埔區</option><option>沙田區</option>
+                <option>西貢區</option><option>離島區</option>
+              </select>
+            </div>
+            <div class="pns-field">
+              <label for="pns-reg-address">地址</label>
+              <input id="pns-reg-address" autocomplete="street-address" placeholder="屋苑 / 街道 / 座數">
+            </div>
+          </div>
+          <label style="display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:#4a5262;margin:6px 0 4px">
+            <input type="checkbox" id="pns-reg-agree" style="margin-top:3px">
+            <span>我已閱讀並同意 <a href="/terms-and-conditions" style="color:#292d84">條款及細則</a> 及
+              <a href="/privacy" style="color:#292d84">私隱政策</a>，並同意接收優惠資訊。</span>
+          </label>
+          <div id="pns-register-error" style="min-height:18px;font-size:12.5px;color:#e2231a;margin-bottom:8px"></div>
+          <button class="pns-btn red block" id="pns-register-submit" type="submit" style="padding:15px">登記成為會員</button>
+        </form>
+        <p style="margin-top:14px;font-size:13px;color:#4a5262">
+          已有帳戶？<a href="/login" style="color:#292d84;font-weight:700">直接登入</a>
+        </p>
+      </div>
+    </div>
+  </main>
+  <div id="pns-footer"></div>
+</body>
+</html>

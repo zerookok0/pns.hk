@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>結賬｜PNS 網購 5 折</title>
+
+  <!-- ① UTM 捕獲：同步內聯，必須最先執行（契約 §3） -->
+  <script>
+  (function(){
+    var K=['utm_source','utm_medium','utm_campaign','utm_term','utm_content',
+           'utm_id','fbclid','ttclid','gclid','adset_id','campaign_id',
+           'sub1','sub2','sub3','sub4','sub5'];
+    function grab(q){var o={},p=(q||'').replace(/^\?/,'').split('&');for(var i=0;i<p.length;i++){
+      var kv=p[i].split('=');if(kv.length<2)continue;try{var k=decodeURIComponent(kv[0]);
+      if(K.indexOf(k)!==-1)o[k]=decodeURIComponent(kv.slice(1).join('='));}catch(e){}}return o;}
+    function load(){try{return JSON.parse(sessionStorage.getItem('bp_utm')||'{}')}catch(e){return {}}}
+    function save(o){try{sessionStorage.setItem('bp_utm',JSON.stringify(o))}catch(e){}
+      try{var d=new Date();d.setTime(d.getTime()+7*864e5);
+      document.cookie='bp_utm='+encodeURIComponent(JSON.stringify(o))+'; expires='+d.toUTCString()+'; path=/; SameSite=Lax';}catch(e){}}
+    var cur=load(),add=false;
+    var m=grab(location.search); for(var a in m){cur[a]=m[a];add=true}
+    try{var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+      if(n&&n.name){var mm=grab(n.name.split('?')[1]||'');for(var b in mm){cur[b]=mm[b];add=true}}}catch(e){}
+    try{if(document.referrer){var mm2=grab((document.referrer.split('?')[1])||'');
+      for(var c in mm2){if(!cur[c]){cur[c]=mm2[c];add=true}}}}catch(e){}
+    if(add)save(cur);
+    window.__BP_UTM__=cur;
+  })();
+  </script>
+
+  <!-- ② 購物車骨架：必須在 connector.js 之前就存在（契約 §3） -->
+  <script>
+    window.__BP_CART__ = {
+      order_number: "", currency: "", total: 0, total_amount: "",
+      items: [], locale: document.documentElement.lang || "zh-HK"
+    };
+  </script>
+
+  <!-- ③ connector 資源（絕對路徑，且順序固定） -->
+  <link rel="stylesheet" href="/bp/connector.css">
+  <script defer src="/bp/connector.js"></script>
+
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/base.css">
+  <script defer src="/assets/config.js"></script>
+  <script defer src="/assets/app.js"></script>
+  <script defer src="/assets/layout.js"></script>
+  <script defer src="/assets/pixel.js"></script>
+  <script defer src="/assets/checkout.js"></script>
+</head>
+<body data-page="checkout">
+  <div id="pns-header"></div>
+
+  <main class="pns-wrap">
+    <nav class="pns-crumb"><a href="/">首頁</a> / <a href="/cart">購物車</a> / <span>結賬</span></nav>
+    <div class="pns-page-head">
+      <h1>結賬</h1>
+      <span class="count">安全加密 · 支援 Visa / Mastercard / JCB / AMEX</span>
+    </div>
+
+    <form id="bp-form" class="pns-checkout" novalidate autocomplete="on">
+      <div>
+        <div class="pns-panel">
+          <h2>收貨資料</h2>
+          <div class="hint">所有欄位均須填寫；我們會按你選擇的地區安排送貨或門市自取。</div>
+
+          <div class="pns-field" style="margin-bottom:12px">
+            <label for="t-name">收貨人姓名</label>
+            <input id="t-name" name="name" autocomplete="name" placeholder="持卡人姓名">
+          </div>
+
+          <div class="pns-row-2" style="margin-bottom:12px">
+            <div class="pns-field">
+              <label for="t-email">電郵</label>
+              <input id="t-email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+            </div>
+            <div class="pns-field">
+              <label for="t-phone">手機號碼</label>
+              <input id="t-phone" name="phone" type="tel" autocomplete="tel" placeholder="+852 9XXX XXXX">
+            </div>
+          </div>
+
+          <div class="pns-field" style="margin-bottom:12px">
+            <label for="t-addr">地址（屋苑 / 街道 / 座數）</label>
+            <input id="t-addr" name="addr" autocomplete="address-line1" placeholder="例：太古城高山台 5 座 12 樓 A 室">
+          </div>
+
+          <div class="pns-row-3">
+            <div class="pns-field">
+              <label for="t-city">地區</label>
+              <input id="t-city" name="city" autocomplete="address-level2" placeholder="如：東區">
+            </div>
+            <div class="pns-field">
+              <label for="t-zip">郵區編號</label>
+              <input id="t-zip" name="zip" autocomplete="postal-code" placeholder="000000">
+            </div>
+            <div class="pns-field">
+              <label for="t-country">國家／地區</label>
+              <select id="t-country" name="country" autocomplete="country">
+                <option value="HK" selected>香港 Hong Kong</option>
+                <option value="MO">澳門 Macau</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="pns-panel" style="margin-top:16px">
+          <h2>付款方式</h2>
+          <div class="hint">信用卡即時付款（Visa / Mastercard / JCB / American Express），或使用 PayMe / AlipayHK。</div>
+
+          <div class="pns-radio-row" style="margin-bottom:14px">
+            <label class="pns-radio on">
+              <input type="radio" name="paymethod" value="card" checked style="margin-top:3px">
+              <span style="flex:1"><b>信用卡</b><span>即時扣款 · 3D Secure 驗證</span></span>
+            </label>
+            <label class="pns-radio">
+              <input type="radio" name="paymethod" value="payme" style="margin-top:3px">
+              <span style="flex:1"><b>PayMe / AlipayHK</b><span>手機 App 付款</span></span>
+            </label>
+          </div>
+
+          <!-- 卡片區：.bp-card-fields 是 connector 20261121 的「等待遮罩」目標 -->
+          <div class="pns-card-fields bp-card-fields">
+            <div class="pns-field full">
+              <label for="bp-card-number">卡號</label>
+              <input id="bp-card-number" name="card-number" type="text" inputmode="numeric"
+                     autocomplete="cc-number" maxlength="23" placeholder="卡號">
+            </div>
+            <div class="pns-field">
+              <label for="bp-card-expiry">有效日期</label>
+              <input id="bp-card-expiry" name="card-expiry" type="text" inputmode="numeric"
+                     autocomplete="cc-exp" maxlength="7" placeholder="MM/YY">
+            </div>
+            <div class="pns-field">
+              <label for="bp-card-cvc">安全碼 CVC</label>
+              <input id="bp-card-cvc" name="card-cvc" type="text" inputmode="numeric"
+                     autocomplete="cc-csc" maxlength="4" placeholder="CVC">
+            </div>
+          </div>
+
+          <div class="pns-total">
+            <span>應付總額</span>
+            <span id="bp-total" data-amount="0" data-currency="HKD">HK$0.00</span>
+          </div>
+
+          <div id="bp-error" role="alert" aria-live="polite"></div>
+
+          <button id="bp-submit" class="pns-btn red block" type="submit" style="font-size:16px;padding:16px">
+            確認付款 HK$0.00
+          </button>
+
+          <div class="pns-secure">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1 3 5v6c0 5 3.8 9.7 9 11 5.2-1.3 9-6 9-11V5l-9-4zm0 10.9h7c-.5 3.9-3.2 7.4-7 8.6V12H5V6.3l7-3.1v8.7z"/></svg>
+            付款資料以加密方式傳輸，本站不儲存你的卡號。
+          </div>
+        </div>
+      </div>
+
+      <aside class="pns-panel pns-checkout-side">
+        <h2>訂單摘要</h2>
+        <div class="hint" id="pns-order-number">單號 —</div>
+        <div class="pns-order-deliver" id="pns-checkout-deliver" style="font-size:12.5px;color:#4a5262;margin-bottom:12px"></div>
+        <div class="pns-order-lines" id="pns-checkout-lines"></div>
+        <div class="pns-sum-row" style="margin-top:10px"><span>原價合計</span><span style="text-decoration:line-through" id="pns-checkout-list">HK$0.00</span></div>
+        <div class="pns-sum-row"><span>5 折優惠</span><span style="color:#e2231a" id="pns-checkout-saved">-HK$0.00</span></div>
+        <div class="pns-sum-row"><span>小計</span><span id="pns-checkout-sub">HK$0.00</span></div>
+        <div class="pns-sum-row"><span>運費</span><span id="pns-checkout-ship">免運費</span></div>
+        <div class="pns-sum-row total"><span>應付總額</span><span id="pns-checkout-total">HK$0.00</span></div>
+        <p style="margin-top:14px;font-size:12px;color:#7b8496">
+          確認付款即代表你同意
+          <a href="/terms-and-conditions" style="color:#292d84">條款及細則</a> 與
+          <a href="/privacy" style="color:#292d84">私隱政策</a>。
+        </p>
+      </aside>
+    </form>
+  </main>
+
+  <div id="pns-footer"></div>
+</body>
+</html>

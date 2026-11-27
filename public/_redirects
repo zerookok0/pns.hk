@@ -1,0 +1,11 @@
+# Cloudflare Pages 重写规则
+#
+# 本站在页面路由上**不写任何规则**：Pages 的 clean URLs 自动把 /login 映射到 /login.html
+# （反过来 /login.html 会 308 到 /login）。写 "/login  /login.html  200" 这类规则会和
+# clean URLs 互相指向，触发 ERR_TOO_MANY_REDIRECTS。
+#
+# /order/<order_number> 由 Functions 处理：functions/order/[[path]].js
+# 不能用 "/order/*  /order.html  200"（目标 .html 会被 308 成 /order，破坏「提交后不跳转」）。
+#
+# 下面是唯一需要的一条：把旧路径 /index.html 归一到 /
+/index.html  /  301

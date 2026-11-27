@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>__NAME__｜PNS 網購 5 折</title>
+  <meta name="description" content="PNS 網購 __NAME__ 分類，全站 5 折，買滿 HK$399 免運費，當日送達，門市自取。">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/base.css">
+  <script defer src="/assets/config.js"></script>
+  <script defer src="/assets/app.js"></script>
+  <script defer src="/assets/layout.js"></script>
+  <script defer src="/assets/pixel.js"></script>
+  <script defer src="/assets/category.js"></script>
+</head>
+<body data-page="category" data-cat="__SLUG__" data-active="__SLUG__">
+  <div id="pns-header"></div>
+  <main class="pns-wrap">
+    <div class="pns-shell">
+      <aside class="pns-side">
+        <h3>貨品分類</h3>
+        <ul id="pns-side-list"></ul>
+        <div class="pns-side-foot">全站 5 折 · 買滿 HK$399 免運費</div>
+      </aside>
+      <div>
+        <nav class="pns-crumb">
+          <a href="/">首頁</a> / <a href="/catalog">全部分類</a> / <a href="/c/__SLUG__" id="pns-crumb-cat">__NAME__</a><span id="pns-crumb-sub"></span>
+        </nav>
+        <div class="pns-page-head">
+          <h1 id="pns-cat-title">__NAME__</h1>
+          <span class="count" id="pns-cat-count">載入中…</span>
+          <span class="sp"><span id="pns-cat-sub" style="font-size:12.5px;color:#7b8496"></span></span>
+        </div>
+
+        <div class="pns-subchips" id="pns-subchips"></div>
+
+        <div class="pns-toolbar">
+          <div class="pns-chips">
+            <button class="pns-chip on" data-filter="all">全部</button>
+            <button class="pns-chip" data-filter="promo">限時搶購</button>
+            <button class="pns-chip" data-filter="freeship">免運費</button>
+            <button class="pns-chip" data-filter="low">低庫存</button>
+            <button class="pns-chip" data-filter="top">高分好評</button>
+          </div>
+          <select class="pns-select" data-sort aria-label="排序" style="margin-left:auto">
+            <option value="pop">熱門排序</option>
+            <option value="priceAsc">價格：低至高</option>
+            <option value="priceDesc">價格：高至低</option>
+            <option value="rating">評分最高</option>
+            <option value="new">最新上架</option>
+          </select>
+        </div>
+
+        <div id="pns-cat-root">
+          <div class="pns-grid" id="pns-cat-grid"></div>
+          <div style="text-align:center;margin:24px 0">
+            <button class="pns-btn ghost" id="pns-cat-more" style="display:none">載入更多</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div id="pns-footer"></div>
+</body>
+</html>

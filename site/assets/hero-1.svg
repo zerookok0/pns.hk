@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 320" width="420" height="320" role="img" aria-label="新鮮蔬果半價優惠">
+  <defs>
+    <radialGradient id="g1" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="210" cy="160" r="150" fill="url(#g1)"/>
+  <g transform="translate(48,44)">
+    <rect x="10" y="86" width="132" height="118" rx="14" fill="#f6f1e2"/>
+    <path d="M18 92h116" stroke="#d9cdb1" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="52" cy="76" r="26" fill="#e8546a"/>
+    <circle cx="96" cy="88" r="20" fill="#ff8a3d"/>
+    <path d="M96 40c10-16 30-22 44-14-10 16-26 22-44 14z" fill="#3faa5a"/>
+    <path d="M52 46c-10-12-26-14-36-8 8 12 22 16 36 8z" fill="#2f9e6f"/>
+    <path d="M120 150c10 26 8 60 0 78h20c8-18 10-52 0-78z" fill="#3faa5a"/>
+    <rect x="26" y="150" width="90" height="34" rx="8" fill="#ffd400"/>
+    <text x="71" y="174" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#292d84">50%</text>
+  </g>
+  <g transform="translate(268,52)" opacity="0.95">
+    <rect x="0" y="0" width="106" height="60" rx="12" fill="#ffd400" transform="rotate(-8 53 30)"/>
+    <text x="53" y="36" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="800" fill="#292d84" transform="rotate(-8 53 30)">半價</text>
+  </g>
+  <g transform="translate(250,148)">
+    <circle cx="52" cy="52" r="46" fill="#fff" opacity="0.16"/>
+    <path d="M30 52h44M52 30v44" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+  </g>
+</svg>

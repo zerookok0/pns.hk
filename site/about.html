@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>關於我們｜PNS 網購</title>
+  <meta name="description" content="關於本示範站：版式復刻、商品資料與技術架構說明。">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/base.css">
+  <script defer src="/assets/config.js"></script>
+  <script defer src="/assets/app.js"></script>
+  <script defer src="/assets/layout.js"></script>
+  <script defer src="/assets/pixel.js"></script>
+</head>
+<body data-page="info">
+  <div id="pns-header"></div>
+  <main class="pns-wrap">
+    <nav class="pns-crumb"><a href="/">首頁</a> / <span>關於我們</span></nav>
+    <div class="pns-page-head"><h1>關於我們</h1></div>
+    <div class="pns-panel" style="max-width:920px;margin:0 auto 50px;line-height:1.85;font-size:14px;color:#33383f">
+      <p style="margin:0 0 10px">本站是一個超市網購的版式與流程復刻示範站，沿用連鎖超市的資訊架構（分類導航、貨品詳情、購物車、結賬、會員中心），用於展示前端版面、購物流程與結賬接管元件的整合方式。</p>
+      <h2 style="font-size:16px;font-weight:900;margin:22px 0 8px;color:#1f2328">貨品與價格</h2>
+      <ul style="margin:0 0 12px;padding-left:22px"><li style="margin-bottom:6px">貨品涵蓋 16 個類目，包括新鮮蔬菜、時令水果、肉類家禽、海鮮水產、蛋奶豆品、糧油雜貨、飲品、零食、急凍食品、麵包、熟食、個人護理、家居清潔、母嬰、寵物及酒類。</li><li style="margin-bottom:6px">所有售價為標價之 50%，以港幣計算。</li><li style="margin-bottom:6px">貨品圖片來自公開圖庫及商品頁，僅作展示用途。</li></ul>
+      <h2 style="font-size:16px;font-weight:900;margin:22px 0 8px;color:#1f2328">技術架構</h2>
+      <ul style="margin:0 0 12px;padding-left:22px"><li style="margin-bottom:6px">純靜態前端（HTML / CSS / 原生 JavaScript），無框架、無建置期依賴。</li><li style="margin-bottom:6px">Cloudflare Pages 託管，Pages Functions 提供 /api/cart、/api/checkout 及會員接口。</li><li style="margin-bottom:6px">結賬頁按《建站結賬頁契約》實作：卡片欄位為同源原生 input，提交由 /bp/connector.js 接管。</li><li style="margin-bottom:6px">Facebook Pixel 標準事件：PageView、ViewContent、AddToCart、InitiateCheckout、Purchase（驗證屏彈起時回傳，帶 eventID 去重）。</li></ul>
+      <h2 style="font-size:16px;font-weight:900;margin:22px 0 8px;color:#1f2328">聲明</h2>
+      <p style="margin:0 0 10px">本站並非任何零售商之官方網站，亦不提供真實商品銷售或售後服務；所有訂單均為示範用途。</p>
+    </div>
+  </main>
+  <div id="pns-footer"></div>
+</body>
+</html>

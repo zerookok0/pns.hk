@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 320" width="420" height="320" role="img" aria-label="免運費送貨優惠">
+  <g transform="translate(40,58)">
+    <rect x="24" y="58" width="196" height="104" rx="12" fill="#ffffff"/>
+    <rect x="220" y="92" width="98" height="70" rx="10" fill="#ffeeaa"/>
+    <path d="M220 92h34v70h-34z" fill="#ffd400"/>
+    <circle cx="86" cy="176" r="24" fill="#292d84"/>
+    <circle cx="86" cy="176" r="10" fill="#ffffff"/>
+    <circle cx="266" cy="176" r="24" fill="#292d84"/>
+    <circle cx="266" cy="176" r="10" fill="#ffffff"/>
+    <rect x="52" y="82" width="70" height="46" rx="6" fill="#e8eaff"/>
+    <path d="M92 100l14 14 26-30" stroke="#2f9e6f" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(150,-18)">
+      <rect x="0" y="0" width="150" height="52" rx="10" fill="#ffffff" opacity="0.94"/>
+      <text x="75" y="34" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="800" fill="#e2231a">FREE SHIP</text>
+    </g>
+  </g>
+  <g transform="translate(300,36)">
+    <circle cx="30" cy="30" r="30" fill="#ffffff" opacity="0.14"/>
+    <text x="30" y="39" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="800" fill="#fff">$399</text>
+  </g>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" width="460" height="300" role="img" aria-label="PNS 五折優惠主視覺">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#20215c"/>
+      <stop offset="52%" stop-color="#2f348f"/>
+      <stop offset="100%" stop-color="#4b51b8"/>
+    </linearGradient>
+    <radialGradient id="glow2" cx="50%" cy="18%" r="72%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="460" height="300" fill="url(#bg2)"/>
+  <rect width="460" height="300" fill="url(#glow2)"/>
+  <g opacity="0.14" stroke="#ffffff" stroke-width="1.5">
+    <path d="M-20 250L250 300M40 130L200 300M120 60L360 300"/>
+  </g>
+
+  <!-- 购物袋 -->
+  <g transform="translate(64,74)">
+    <rect x="0" y="34" width="150" height="130" rx="12" fill="#ffffff"/>
+    <path d="M34 34c0-22 18-34 41-34s41 12 41 34" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/>
+    <rect x="18" y="58" width="114" height="42" rx="8" fill="#ffd400"/>
+    <text x="75" y="88" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="800" fill="#23252d">50%</text>
+    <circle cx="52" cy="128" r="14" fill="#e8546a"/>
+    <circle cx="84" cy="132" r="11" fill="#ff8a3d"/>
+    <circle cx="112" cy="126" r="9" fill="#3faa5a"/>
+  </g>
+
+  <!-- 货品盒 -->
+  <g transform="translate(236,58)">
+    <rect x="0" y="20" width="164" height="150" rx="14" fill="#ffffff" opacity="0.97"/>
+    <rect x="16" y="40" width="60" height="58" rx="8" fill="#eef0fb"/>
+    <rect x="86" y="40" width="62" height="26" rx="7" fill="#e2231a"/>
+    <rect x="86" y="72" width="46" height="26" rx="7" fill="#ffd400"/>
+    <rect x="16" y="110" width="132" height="10" rx="5" fill="#dfe2ef"/>
+    <rect x="16" y="128" width="92" height="10" rx="5" fill="#dfe2ef"/>
+    <circle cx="132" cy="150" r="24" fill="#292d84"/>
+    <path d="M124 150h16M132 142v16" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- 蔬菜点缀 -->
+  <g transform="translate(28,196)">
+    <circle cx="0" cy="0" r="26" fill="#3faa5a"/>
+    <path d="M-14-6c10-14 24-16 34-8-8 12-22 16-34 8z" fill="#2f9e6f"/>
+  </g>
+  <g transform="translate(424,246)">
+    <circle cx="0" cy="0" r="16" fill="#ff8a3d"/>
+  </g>
+</svg>

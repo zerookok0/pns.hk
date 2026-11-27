@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="貨品圖片">
+  <rect width="300" height="300" fill="#ffffff"/>
+  <g transform="translate(150,138)" fill="none" stroke="#d6dae6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-54 24h108l-12 54H-42z"/>
+    <path d="M-40 24c12-30 68-30 80 0"/>
+  </g>
+  <text x="150" y="238" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#a6adbd">PNS</text>
+</svg>

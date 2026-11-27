@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>訂單查詢｜PNS 網購</title>
+  <meta name="description" content="查詢 PNS 網購訂單狀態與送貨安排。">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/base.css">
+  <script defer src="/assets/config.js"></script>
+  <script defer src="/assets/app.js"></script>
+  <script defer src="/assets/layout.js"></script>
+  <script defer src="/assets/pixel.js"></script>
+</head>
+<body data-page="info">
+  <div id="pns-header"></div>
+  <main class="pns-wrap">
+    <nav class="pns-crumb"><a href="/">首頁</a> / <span>訂單查詢</span></nav>
+    <div class="pns-page-head"><h1>訂單查詢</h1></div>
+    <div class="pns-panel" style="max-width:920px;margin:0 auto 50px;line-height:1.85;font-size:14px;color:#33383f">
+      <p style="margin:0 0 10px">輸入訂單編號即可查詢狀態；如已登入，亦可於「我的帳戶 → 我的訂單」查看最近 30 張訂單。</p>
+      <form id="pns-track-form" style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 18px">
+        <input id="pns-track-input" placeholder="例：PNS-20261124-A1B2"
+               style="flex:1 1 260px;height:44px;border:1.5px solid #e4e7ee;border-radius:9px;padding:0 12px;font-size:14px">
+        <button class="pns-btn" type="submit" style="padding:0 22px;height:44px">查詢</button>
+      </form>
+      <div id="pns-track-result" style="font-size:13.5px;color:#4a5262"></div>
+      <script>
+      (function(){
+        var f=document.getElementById('pns-track-form');
+        if(!f)return;
+        f.addEventListener('submit',function(e){
+          e.preventDefault();
+          var v=document.getElementById('pns-track-input').value.trim();
+          var box=document.getElementById('pns-track-result');
+          if(!v){box.textContent='請輸入訂單編號。';return;}
+          var list=[];try{list=JSON.parse(localStorage.getItem('pns_orders')||'[]')}catch(err){}
+          var hit=list.find(function(o){return o.order_number===v});
+          box.innerHTML = hit
+            ? '訂單 <b>'+v+'</b> 已確認，金額 HK$'+(hit.total/100).toFixed(2)+'，狀態：備貨中，預計今日送達。<br>如需更改，請致電 +852 2606 8899。'
+            : '本機未找到訂單 <b>'+v+'</b>。如剛下單，請稍後再試，或致電客戶服務查詢。';
+        });
+      })();
+      </script>
+    </div>
+  </main>
+  <div id="pns-footer"></div>
+</body>
+</html>
