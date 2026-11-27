@@ -178,33 +178,34 @@
     return `<div class="pns-card-badges">${out.join('')}</div>`;
   };
 
-  /* ---------------- 商品卡 ---------------- */
+  /* ---------------- 商品卡（对齐原站 preview-product：图 / 价格 / 详情+加购 双按钮） ---------------- */
   PNS.card = (p, opts) => {
     const o = opts || {};
     const href = `/product?id=${encodeURIComponent(p.id)}`;
-    const stockPct = Math.max(6, Math.min(100, Math.round((Number(p.stock || 0) / 260) * 100)));
-    const promoPct = p.promo ? Math.round(((p.promo.total - p.promo.left) / p.promo.total) * 100) : 0;
+    const sold = Number(p.stock || 0) <= 0;
     return `<article class="pns-card" data-id="${p.id}">
-  <a class="pns-card-media" href="${href}" aria-label="${esc(p.name)}">
+  <a class="preview-image pns-card-media" href="${href}" title="${esc(p.name)}" aria-label="${esc(p.name)}">
     <img src="${p.image}" alt="${esc(p.name)}" loading="lazy" width="300" height="300">
     ${badgeHtml(p)}
   </a>
-  <div class="pns-card-body">
-    <span class="pns-card-brand">${esc(p.brand || '')}</span>
-    <a class="pns-card-name" href="${href}">${esc(p.name)}</a>
-    <div class="pns-card-rate">${PNS.stars(p.rating)}<span>${Number(p.rating).toFixed(1)}（${p.reviews}）</span></div>
-    <div class="pns-price-row">
-      <span class="pns-price">${PNS.money(p.price)}</span>
-      ${Number(p.list) > Number(p.price) ? `<span class="pns-price-list">${PNS.money(p.list)}</span>` : ''}
+  <div class="preview-product-info">
+    <a class="preview-name" href="${href}" title="${esc(p.name)}">${esc(p.name)}</a>
+    <div class="preview-sub">
+      <span class="preview-size">${esc(p.size || '')}</span>
+      <span class="preview-rate">${Number(p.rating).toFixed(1)}★（${p.reviews}）</span>
     </div>
-    ${
-      p.promo
-        ? `<div class="pns-stock"><span>已搶 ${promoPct}%</span><span class="pns-bar"><i style="width:${promoPct}%"></i></span></div>`
-        : `<div class="pns-stock"><span>庫存 ${p.stock}</span><span class="pns-bar stock"><i style="width:${stockPct}%"></i></span></div>`
-    }
-    <button class="pns-card-add ${p.stock <= 0 ? 'sold' : ''}" data-add="${p.id}" ${
-      p.stock <= 0 ? 'disabled' : ''
-    }>${p.stock <= 0 ? '暫時售罄' : '加入購物車'}</button>
+    <div class="preview-price">
+      <pns-product-price>
+        <div class="currentPrice">${PNS.money(p.price)}</div>
+        ${Number(p.list) > Number(p.price) ? `<span class="originalPrice">${PNS.money(p.list)}</span>` : ''}
+      </pns-product-price>
+    </div>
+    <div class="preview-controll-btn">
+      <a class="btn btn-secondary-sm" href="${href}">詳情</a>
+      <button class="btn btn-ash ${sold ? 'sold' : ''}" data-add="${p.id}" ${sold ? 'disabled' : ''}>${
+      sold ? '暫時售罄' : '加入購物車'
+    }</button>
+    </div>
   </div>
 </article>`;
   };

@@ -92,7 +92,7 @@ const main = async () => {
       count: cards.length,
       side: document.querySelectorAll('#pns-side-list > li').length,
       half: cards.every(c=>{
-        const el=c.querySelector('.pns-price');
+        const el=c.querySelector('.currentPrice')||c.querySelector('.pns-price');
         return el && Number(el.textContent.replace(/[^\\d.]/g,'')) > 0;
       }),
     };`);

@@ -94,6 +94,10 @@ frag = frag
 frag = frag.replace(/(<a class="account-link"[^>]*href=")[^"]*(")/, '$1/login$2');
 
 
+/* 导航图标（原站 assets/img/share/*.svg）→ 本地副本 */
+frag = frag.replace(/src="assets\/img\/share\/(icon_[a-z_]+)\.svg"/g, 'src="/assets/src/$1.svg"');
+frag = frag.replace(/src="\/assets\/img\/share\/(icon_[a-z_]+)\.svg"/g, 'src="/assets/src/$1.svg"');
+
 /* 促销条文案：改成「全單免運費 · 當日送達」（原站是滿 $399 免運，本站無門檻） */
 frag = frag
   .replace(/⭐購物滿\$399即享免費送貨；滿\$100即可免費店取。/g, '全單免運費 · 當日送達 · 門市自取')
