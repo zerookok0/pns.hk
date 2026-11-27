@@ -37,6 +37,7 @@ export async function openBrowser(opts = {}) {
       '--disable-features=Translate,MediaRouter',
       ...(opts.proxy ? [`--proxy-server=${opts.proxy}`, '--proxy-bypass-list=<-loopback>'] : []),
       ...(opts.noProxy ? ['--no-proxy-server'] : []),
+      ...(opts.extraArgs || []),
       `--remote-debugging-port=${port}`,
       `--user-data-dir=${profile}`,
       `--window-size=${width},${height}`,
@@ -115,6 +116,31 @@ export async function openBrowser(opts = {}) {
         height: h,
         deviceScaleFactor: 1,
         mobile: !!mobile,
+      });
+    },
+    /** 注入 cookie（[{name,value,domain,path,secure,httpOnly}]），用于复用 curl 抓到的会话 */
+    async setCookies(cookies) {
+      let ok = 0;
+      for (const c of cookies) {
+        try {
+          await send('Network.setCookie', {
+            name: c.name,
+            value: c.value,
+            domain: c.domain,
+            path: c.path || '/',
+            secure: !!c.secure,
+            httpOnly: !!c.httpOnly,
+          });
+          ok++;
+        } catch (e) {}
+      }
+      return ok;
+    },
+    async setUA(ua) {
+      await send('Emulation.setUserAgentOverride', {
+        userAgent: ua,
+        acceptLanguage: 'zh-HK,zh;q=0.9,en;q=0.8',
+        platform: 'Win32',
       });
     },
     async goto(url, waitMs = 1800) {

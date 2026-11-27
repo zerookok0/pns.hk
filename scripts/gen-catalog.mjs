@@ -319,36 +319,43 @@ const RAIL_FRESH = codesFor('04090000', '04150000', '04080000');
 const RAIL_HALF = codesFor('04070000', '04080000', '04010000');
 const RAIL_HOUSE = codesFor('05020000', '05050000', '05010000');
 
+/* 首页轮播：用原站真实 banner 图（pns.hk 首页 HB-* 素材），纯图轮播，图上文案原本就在图里 */
 const hero = [
   {
-    kicker: 'PNS 網購 5 折',
-    title: '全站半價<br>日日新鮮送到家',
-    sub: '過萬款超市貨品，今日落單即日送達，門市自取免排隊。',
-    cta: '立即選購',
-    href: '/c/' + HERO_FRESH,
+    image: '/assets/src/HB-Food-B1G1-20261203-C.png',
+    href: '/promotions',
+    imageAlt: '買一送一 精選貨品',
     theme: 'navy',
-    image: '/assets/hero-1.svg',
-    imageAlt: '新鮮蔬果半價優惠',
   },
   {
-    kicker: '買滿 $399',
-    title: '免運費<br>送到你門口',
-    sub: '全港 18 區即日送達，離島及偏遠地區次日送達。',
-    cta: '睇送貨範圍',
-    href: '/delivery',
+    image: '/assets/src/HB-Food-Meat-20261203-C.png',
+    href: '/c/04150000',
+    imageAlt: '肉類及海鮮 優惠',
     theme: 'red',
-    image: '/assets/hero-2.svg',
-    imageAlt: '免運費送貨優惠',
   },
   {
-    kicker: '門市自取',
-    title: '線上下單<br>門市即取',
-    sub: '全港 240+ 間百佳門市自取點，落單後 2 小時可取。',
-    cta: '搵就近門市',
-    href: '/stores',
+    image: '/assets/src/HB-Food-Vitasoy50-20261203-C.png',
+    href: '/c/04010000',
+    imageAlt: '維他奶 半價',
     theme: 'yellow',
-    image: '/assets/hero-3.svg',
-    imageAlt: '門市自取服務',
+  },
+  {
+    image: '/assets/src/HB-Food-Knorr-20261203-C.png',
+    href: '/c/04060000',
+    imageAlt: '家樂牌 湯料優惠',
+    theme: 'navy',
+  },
+  {
+    image: '/assets/src/HB-Food-Greatwall-20261203-C.png',
+    href: '/promotions',
+    imageAlt: '長城葡萄酒 優惠',
+    theme: 'red',
+  },
+  {
+    image: '/assets/src/HB-Food-Garden-20261203-C.png',
+    href: '/c/04040000',
+    imageAlt: '嘉頓 麵包優惠',
+    theme: 'yellow',
   },
 ];
 
@@ -376,15 +383,15 @@ const home = {
   rails: [
     {
       key: 'best',
-      title: '本週熱賣 Top 20',
-      sub: '全港最多人買嘅超市貨品',
+      title: '易賞錢會員價',
+      sub: '會員專享 · 全站再 5 折',
       href: '/c/' + RAIL_BEST[0],
       items: RAIL_BEST.flatMap((c, i) => pickFrom(c, 10, 'a' + i)).slice(0, 20),
     },
     {
       key: 'fresh',
-      title: '新鮮直送 · 今日到',
-      sub: '每日清晨上架',
+      title: '新貨上架',
+      sub: '最新到貨 · 今日落單今日送',
       href: '/c/' + RAIL_FRESH[0],
       items: RAIL_FRESH.flatMap((c, i) => pickFrom(c, 10, 'c' + i)).slice(0, 20),
     },

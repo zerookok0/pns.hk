@@ -1,0 +1,11 @@
+import { openBrowser } from './browser.mjs';
+import path from 'node:path';
+const file = 'file:///' + path.resolve('raw/pns/render-live.html').replace(/\\/g, '/');
+const b = await openBrowser({ width: 1440, height: 1100 });
+await b.goto(file, 5000);
+const info = await b.eval(`return { title: document.title, h: document.documentElement.scrollHeight, imgs: [...document.images].filter(i=>i.naturalWidth>0).length };`);
+console.log(JSON.stringify(info));
+await b.shot('raw/pns/assets/_src-render-1440.png');
+await b.eval(`window.scrollTo(0, 0); return 1;`);
+console.log('errors', b.consoleErrors(0).slice(0, 3));
+await b.close();

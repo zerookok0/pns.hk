@@ -84,6 +84,19 @@
     const user = await L.me();
     const cartCount = PNS.cart.count();
 
+    /* 优先用原站真实壳（/partials/header.html = pns.hk 的 header + navigation DOM） */
+    let shell = '';
+    try {
+      const res = await fetch('/partials/header.html', { credentials: 'same-origin' });
+      if (res.ok) shell = await res.text();
+    } catch (e) {}
+    if (shell) {
+      host.innerHTML = shell;
+      bindSrcHeader(cats, active, user, cartCount);
+      PNS.syncCartBadge();
+      return;
+    }
+
     host.innerHTML = `
 <div class="pns-topbar">
   <div class="pns-wrap">
@@ -157,6 +170,14 @@
   L.renderFooter = async () => {
     const host = document.getElementById('pns-footer');
     if (!host) return;
+    /* 优先用原站真实页脚 */
+    try {
+      const res = await fetch('/partials/footer.html', { credentials: 'same-origin' });
+      if (res.ok) {
+        host.innerHTML = await res.text();
+        return;
+      }
+    } catch (e) {}
     host.innerHTML = `
 <footer class="pns-footer">
   <div class="pns-wrap">
@@ -208,6 +229,54 @@
   </div>
 </footer>`;
   };
+
+  /* ---------------- 原站壳的交互接管 ---------------- */
+  function bindSrcHeader(cats, active, user, cartCount) {
+    const q = (s) => document.querySelector(s);
+
+    /* 搜索：原站壳没有 form，Enter / 按钮都跳 /search */
+    const input = q('#pns-search-input');
+    const go = () => {
+      const v = (input && input.value || '').trim();
+      location.href = '/search' + (v ? '?q=' + encodeURIComponent(v) : '');
+    };
+    if (input) {
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          go();
+        }
+      });
+      const box = input.closest('pns-product-search-box') || input.parentElement;
+      const btn = box && box.querySelector('button');
+      if (btn) btn.addEventListener('click', (e) => { e.preventDefault(); go(); });
+    }
+
+    /* 购物车 */
+    const cart = q('#pns-src-cart');
+    if (cart) {
+      cart.addEventListener('click', (e) => {
+        e.preventDefault();
+        location.href = '/cart';
+      });
+    }
+    document.querySelectorAll('[data-pns-cart-count]').forEach((el) => (el.textContent = String(cartCount)));
+
+    /* 汉堡：直接进全部分类（原站是整屏菜单，这里先保证可用） */
+    const burger = q('#pns-burger');
+    if (burger) burger.addEventListener('click', (e) => { e.preventDefault(); location.href = '/catalog'; });
+
+    /* 当前分类高亮 */
+    if (active) {
+      document.querySelectorAll('.pns-navigation-bar-container a').forEach((a) => {
+        const href = a.getAttribute('href') || '';
+        if (href === '/c/' + active) a.classList.add('active', 'on');
+      });
+    }
+
+    /* 进站促销弹窗仍要跑（原本挂在 bindChrome 里） */
+    bindPromo();
+  }
 
   /* ---------------- 交互绑定 ---------------- */
   function bindChrome() {

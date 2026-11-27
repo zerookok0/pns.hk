@@ -258,11 +258,11 @@ const main = async () => {
   const home = await b.eval(`
     document.querySelectorAll('.pns-promo-mask').forEach(e=>e.remove());
     const cards = document.querySelectorAll('.pns-card').length;
-    const tiles = document.querySelectorAll('.pns-tile').length;
+    const tiles = document.querySelectorAll('.pns-quick-item').length;
     const imgs = [...document.querySelectorAll('.pns-card-media img')].filter(i=>i.getAttribute('src')).length;
     return { cards, tiles, imgs };`);
   ok(home.cards >= 40, '首页商品卡渲染', String(home.cards));
-  ok(home.tiles >= 15, '首页类目瓷片（5 大主類 + 二級貨架）', String(home.tiles));
+  ok(home.tiles >= 12, '首页快速链接行（原站 QL 口径）', String(home.tiles));
   ok(home.imgs === home.cards, '商品卡全部有图', `${home.imgs}/${home.cards}`);
 
   const searchHit = await b.goto(BASE + '/search?q=' + encodeURIComponent('維他奶'), 2000).then(() =>

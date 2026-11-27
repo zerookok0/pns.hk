@@ -43,6 +43,20 @@
     ['嬰', 'baby'], ['幼兒', 'baby'], ['奶粉', 'milk'], ['尿片', 'baby'],
   ];
   const ART_CYCLE = ['veg', 'fruit', 'meat', 'fish', 'drink', 'rice', 'snack', 'meal', 'care', 'home', 'pet', 'baby'];
+  /* 快速链接行用的 emoji 图标（原站是 svg 图标，这里等价占位） */
+  const QUICK_EMOJI = (name) => {
+    const n = name || '';
+    const map = [
+      ['水果', '🍎'], ['蔬菜', '🥬'], ['肉', '🥩'], ['海鮮', '🦐'], ['急凍', '❄️'], ['冷凍', '❄️'],
+      ['飲品', '🥤'], ['零食', '🍪'], ['米', '🍚'], ['麵', '🍜'], ['油', '🫒'], ['烘焙', '🥐'],
+      ['美食', '🍱'], ['調味', '🧂'], ['罐頭', '🥫'], ['早餐', '🥣'],
+      ['護膚', '🧴'], ['美妝', '💄'], ['保健', '💊'], ['醫藥', '🩹'], ['口腔', '🪥'], ['頭髮', '🧴'],
+      ['清潔', '🧽'], ['紙', '🧻'], ['洗衣', '🧺'], ['家品', '🏠'], ['廚房', '🍳'],
+      ['貓', '🐱'], ['狗', '🐶'], ['寵物', '🐾'], ['嬰', '🍼'], ['尿片', '🧷'],
+    ];
+    for (const [k, v] of map) if (n.indexOf(k) >= 0) return v;
+    return '🛍️';
+  };
   const pickArt = (t, i) => {
     if (t.icon && TILE_ART[t.icon]) return TILE_ART[t.icon];
     const name = t.name || '';
@@ -64,14 +78,10 @@
     ${hero
       .map(
         (s, i) => `
-      <div class="pns-slide theme-${s.theme}">
-        <div>
-          <span class="kicker">${PNS.esc(s.kicker)}</span>
-          <h2>${s.title}</h2>
-          <p>${PNS.esc(s.sub)}</p>
-          <a class="cta" href="${s.href}">${PNS.esc(s.cta)} ${PNS.layout.icon('chevron')}</a>
-        </div>
-        <div class="pns-slide-art"><img src="${s.image}" alt="${PNS.esc(s.imageAlt || '')}" width="420" height="300"></div>
+      <div class="pns-slide theme-${s.theme || 'navy'}">
+        <a class="pns-slide-link" href="${s.href}">
+          <img src="${s.image}" alt="${PNS.esc(s.imageAlt || '')}" width="872" height="480" loading="${i === 0 ? 'eager' : 'lazy'}">
+        </a>
       </div>`
       )
       .join('')}
@@ -96,19 +106,14 @@
     .join('')}
 </div>
 
-<section class="pns-section">
-  <div class="pns-section-head">
-    <h2>貨品分類</h2>
-    <span class="sub">${l1.length} 個主類 · ${l2.length} 個貨架 · 過千款貨品</span>
-    <a class="more" href="/catalog">全部分類 ${PNS.layout.icon('chevron')}</a>
-  </div>
-  <div class="pns-tiles">
+<section class="pns-section pns-quick">
+  <div class="pns-quick-head">PNS 網購<span style="font-size:13px;font-weight:400;color:#9b9b9b">全站 5 折 · 買滿 $399 免運費</span><a class="more" href="/catalog" style="margin-left:auto;font-size:13px;font-weight:500;color:#3f5ab5">全部分類 ${PNS.layout.icon('chevron')}</a></div>
+  <div class="pns-quick-row">
     ${tiles
       .map(
-        (t, i) => `<a class="pns-tile" href="${t.href || '/c/' + t.code}">
-          <div class="art">${pickArt(t, i)}</div>
+        (t) => `<a class="pns-quick-item" href="${t.href || '/c/' + t.code}">
+          <span class="ic">${QUICK_EMOJI(t.name)}</span>
           <b>${PNS.esc(t.name)}</b>
-          <span>${t.count} 款</span>
         </a>`
       )
       .join('')}

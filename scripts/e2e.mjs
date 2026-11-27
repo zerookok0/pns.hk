@@ -72,10 +72,16 @@ const main = async () => {
   /* ---------- 2. 导航 / 类目 ---------- */
   console.log('\n[2] 導航與類目頁');
   const navOk = await b.eval(`
-    const links = [...document.querySelectorAll('.pns-nav a')].map(a=>a.getAttribute('href'));
-    return { n: links.length, hasPromo: links.includes('/promotions'), hasCat: links.some(h=>h&&h.startsWith('/c/')) };`);
-  ok(navOk.n >= 16, '頂部導航含全部分類', String(navOk.n));
-  ok(navOk.hasPromo && navOk.hasCat, '導航含半價專區與類目連結');
+    const links = [...document.querySelectorAll('.pns-navigation-bar-container a')].map(a=>a.getAttribute('href'));
+    return {
+      n: links.length,
+      hasCat: links.some(h=>h&&h.startsWith('/c/')),
+      hasSearch: !!document.querySelector('#pns-search-input'),
+      hasCart: !!document.querySelector('#pns-src-cart'),
+      hasLogo: !!document.querySelector('#cx-header img[src*="logo"]'),
+    };`);
+  ok(navOk.n >= 8, '頂部導航（原站二級分類條）', String(navOk.n));
+  ok(navOk.hasCat && navOk.hasSearch && navOk.hasCart && navOk.hasLogo, '導航含類目 / 搜索框 / 購物車 / logo');
 
   await b.goto(BASE + '/c/04010000', 1800);
   const cat = await b.eval(`
