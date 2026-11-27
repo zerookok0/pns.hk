@@ -224,19 +224,24 @@ node scripts/prune-img.mjs && npm run build
 
 ## 9. 部署（Cloudflare Pages）
 
-### 推 GitHub（倉庫名待定，指令先備好）
+### 推 GitHub（已完成）
+
+倉庫：**https://github.com/zerookok0/pns.hk**（`main` 分支， commit `d2a50a0`）
 
 ```bash
-git init
-git add .
-git commit -m "PNS HK storefront clone: catalog + half-price cart + /bp checkout"
-git branch -M main
-git remote add origin https://github.com/<帳號>/<倉庫名>.git
-git push -u origin main
+git init -b main
+git add -A
+git commit -m "PNS HK storefront clone: 2025 real SKUs, half-price cart, /bp checkout takeover, mobile-tuned layout"
+git remote add origin https://github.com/zerookok0/pns.hk.git
+# 國內網絡直連 GitHub 會被 reset，推送走本機代理：
+git -c http.proxy=http://127.0.0.1:7890 -c http.version=HTTP/1.1 push -u origin main
 ```
 
-入庫內容：`site/ data/ img/ public/ functions/ scripts/ preview/` + 設定（約 56 MB，最大單檔 `data/catalog.json`）。
-`.gitignore` 已排除 `raw/`（抓取原件 270 MB）、`dist/`、`node_modules/`、`.wrangler/`。
+入庫內容：`site/ data/ img/ public/ functions/ scripts/ preview/` + 設定 —— **2,230 個檔案 / 92.1 MiB（pack）**，
+最大單檔 `data/catalog.json` 1.3 MB。
+`.gitignore` 已排除 `raw/`（抓取原件 271 MB）、`dist/`、`node_modules/`、`.wrangler/`。
+
+> 日常再推送：`git -c http.proxy=http://127.0.0.1:7890 push`（憑據由 Windows 的 Git Credential Manager 保管）。
 
 ### Pages 項目設定
 
