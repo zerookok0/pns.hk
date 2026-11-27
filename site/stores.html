@@ -3,29 +3,274 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>門市位置｜PNS 網購</title>
-  <meta name="description" content="PNS 網購門市自取點一覽（港島、九龍、新界）。">
+  <title>門市一覽｜PNS 網購</title>
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/assets/base.css">
   <script defer src="/assets/config.js"></script>
   <script defer src="/assets/app.js"></script>
   <script defer src="/assets/layout.js"></script>
-  <script defer src="/assets/pixel.js"></script>
+  <script defer src="/assets/stores.js"></script>
 </head>
 <body data-page="info">
   <div id="pns-header"></div>
   <main class="pns-wrap">
-    <nav class="pns-crumb"><a href="/">首頁</a> / <span>門市位置</span></nav>
-    <div class="pns-page-head"><h1>門市位置</h1></div>
-    <div class="pns-panel" style="max-width:920px;margin:0 auto 50px;line-height:1.85;font-size:14px;color:#33383f">
-      <p style="margin:0 0 10px">以下為部分門市自取點，營業時間或有調整，取貨前請留意 SMS 通知。</p>
-      <h2 style="font-size:16px;font-weight:900;margin:22px 0 8px;color:#1f2328">香港島</h2>
-      <ul style="margin:0 0 12px;padding-left:22px"><li style="margin-bottom:6px">中環皇后大道中店 — 皇后大道中 99 號地下（07:30–22:00）</li><li style="margin-bottom:6px">銅鑼灣軒尼詩道店 — 軒尼詩道 500 號 1 樓（08:00–22:30）</li><li style="margin-bottom:6px">太古城店 — 太古城道 18 號太古城中心 2 期地下（08:00–22:00）</li><li style="margin-bottom:6px">香港仔中心店 — 香港仔大道 223 號香港仔中心地下（08:00–21:30）</li></ul>
-      <h2 style="font-size:16px;font-weight:900;margin:22px 0 8px;color:#1f2328">九龍</h2>
-      <ul style="margin:0 0 12px;padding-left:22px"><li style="margin-bottom:6px">旺角彌敦道店 — 彌敦道 750 號地下（08:00–23:00）</li><li style="margin-bottom:6px">尖沙咀金馬倫道店 — 金馬倫道 20 號地下（08:00–22:30）</li><li style="margin-bottom:6px">觀塘 APM 店 — 觀塘道 418 號 APM 商場地下（09:00–22:30）</li><li style="margin-bottom:6px">九龍塘又一城店 — 達之路 80 號又一城 MTR 層（09:00–22:00）</li></ul>
-      <h2 style="font-size:16px;font-weight:900;margin:22px 0 8px;color:#1f2328">新界</h2>
-      <ul style="margin:0 0 12px;padding-left:22px"><li style="margin-bottom:6px">沙田新城市廣場店 — 沙田正街 18 號 1 期地下（09:00–22:00）</li><li style="margin-bottom:6px">荃灣廣場店 — 荃灣大壩街 4 號荃灣廣場 2 樓（09:00–22:00）</li><li style="margin-bottom:6px">屯門市廣場店 — 屯門屯順街 1 號 1 樓（09:00–22:00）</li><li style="margin-bottom:6px">將軍澳 PopCorn 店 — 將軍澳唐賢街 9 號 PopCorn 1 樓（09:00–22:00）</li></ul>
-      <p style="margin:0 0 10px">如需查詢就近門市，請致電 +852 2606 8899。</p>
+    <nav class="pns-crumb"><a href="/">首頁</a> / <span>門市一覽</span></nav>
+    <div class="pns-page-head">
+      <h1>門市一覽</h1>
+      <span class="count">全港 40 間門市 · 網上落單可門市自取</span>
+    </div>
+    <div class="pns-store-search">
+      <input id="pns-store-q" type="search" placeholder="輸入地區或門市名稱，例如：沙田、太古城" aria-label="搜尋門市">
+      <span class="hint">資料來源：PNS 網購門市資訊</span>
+    </div>
+    <div id="pns-store-root">
+
+  <section class="pns-store-district" data-district="中西區">
+    <h2>中西區<span>3 間門市</span></h2>
+    <ul class="pns-store-list">
+      <li class="pns-store">
+        <div class="pns-store-main"><b>中環皇后大道中店</b><span>皇后大道中 99 號地下</span></div>
+        <div class="pns-store-meta"><span>07:30–22:00</span><a href="tel:+85225221138">2522 1138</a></div>
+      </li><li class="pns-store">
+        <div class="pns-store-main"><b>上環德輔道中店</b><span>德輔道中 188 號地下</span></div>
+        <div class="pns-store-meta"><span>08:00–22:00</span><a href="tel:+85225436621">2543 6621</a></div>
+      </li><li class="pns-store">
+        <div class="pns-store-main"><b>西環卑路乍街店</b><span>卑路乍街 8 號地下</span></div>
+        <div class="pns-store-meta"><span>08:00–22:00</span><a href="tel:+85228173320">2817 3320</a></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="pns-store-district" data-district="灣仔區">
+    <h2>灣仔區<span>2 間門市</span></h2>
+    <ul class="pns-store-list">
+      <li class="pns-store">
+        <div class="pns-store-main"><b>銅鑼灣軒尼詩道店</b><span>軒尼詩道 500 號地下</span></div>
+        <div class="pns-store-meta"><span>08:00–22:30</span><a href="tel:+85228917733">2891 7733</a></div>
+      </li><li class="pns-store">
+        <div class="pns-store-main"><b>跑馬地成和道店</b><span>成和道 25 號地下</span></div>
+        <div class="pns-store-meta"><span>08:00–21:30</span><a href="tel:+85225748811">2574 8811</a></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="pns-store-district" data-district="東區">
+    <h2>東區<span>3 間門市</span></h2>
+    <ul class="pns-store-list">
+      <li class="pns-store">
+        <div class="pns-store-main"><b>太古城店</b><span>太古城道 18 號太古城中心 2 期地下</span></div>
+        <div class="pns-store-meta"><span>08:00–22:00</span><a href="tel:+85228841122">2884 1122</a></div>
+      </li><li class="pns-store">
+        <div class="pns-store-main"><b>北角英皇道店</b><span>英皇道 656 號地下</span></div>
+        <div class="pns-store-meta"><span>08:00–22:00</span><a href="tel:+85225619922">2561 9922</a></div>
+      </li><li class="pns-store">
+        <div class="pns-store-main"><b>筲箕灣道店</b><span>筲箕灣道 275 號地下</span></div>
+        <div class="pns-store-meta"><span>08:00–22:00</span><a href="tel:+85228865511">2886 5511</a></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="pns-store-district" data-district="南區">
+    <h2>南區<span>2 間門市</span></h2>
+    <ul class="pns-store-list">
+      <li class="pns-store">
+        <div class="pns-store-main"><b>香港仔中心店</b><span>香港仔大道 188 號香港仔中心地下</span></div>
+        <div class="pns-store-meta"><span>08:00–22:00</span><a href="tel:+85225528833">2552 8833</a></div>
+      </li><li class="pns-store">
+        <div class="pns-store-main"><b>鴨脷洲海怡店</b><span>海怡路 18 號海怡廣場地下</span></div>
+        <div class="pns-store-meta"><span>08:30–21:30</span><a href="tel:+85225557711">2555 7711</a></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="pns-store-district" data-district="油尖旺區">
+    <h2>油尖旺區<span>3 間門市</span></h2>
+    <ul class="pns-store-list">
+      <li class="pns-store">
+        <div class="pns-store-main"><b>尖沙咀金馬倫道店</b><span>金馬倫道 20 號地下</span></div>
+        <div class="pns-store-meta"><span>08:00–23:00</span><a href="tel:+85223672233">2367 2233</a></div>
+      </li><li class="pns-store">
+        <div class="pns-store-main"><b>旺角彌敦道店</b><span>彌敦道 750 號地下</span></div>
+        <div class="pns-store-meta"><span>08:00–23:00</span><a href="tel:+85223945566">2394 5566</a></div>
+      </li><li class="pns-store">
+        <div class="pns-store-main"><b>大角咀海泓道店</b><span>海泓道 8 號地下</span></div>
+        <div class="pns-store-meta"><span>08:00–22:00</span><a href="tel:+85223928844">2392 8844</a></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="pns-store-district" data-district="深水埗區">
+    <h2>深水埗區<span>2 間門市</span></h2>
+    <ul class="pns-store-list">
+      <li class="pns-store">
+        <div class="pns-store-main"><b>深水埗欽州街店</b><span>欽州街 37 號地下</span></div>
+        <div class="pns-store-meta"><span>08:00–22:00</span><a href="tel:+85227293311">2729 3311</a></div>
+      </li><li class="pns-store">
+        <div class="pns-store-main"><b>美孚新邨店</b><span>美孚新邨萬事達廣場地下</span></div>
+        <div class="pns-store-meta"><span>08:00–22:00</span><a href="tel:+85227428822">2742 8822</a></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="pns-store-district" data-district="九龍城區">
+    <h2>九龍城區<span>2 間門市</span></h2>
+    <ul class="pns-store-list">
+      <li class="pns-store">
+        <div class="pns-store-main"><b>紅磡黃埔花園店</b><span>黃埔花園第 5 期地下</span></div>
+        <div class="pns-store-meta"><span>08:00–22:30</span><a href="tel:+85223657711">2365 7711</a></div>
+      </li><li class="pns-store">
+        <div class="pns-store-main"><b>土瓜灣馬頭圍道店</b><span>馬頭圍道 88 號地下</span></div>
+        <div class="pns-store-meta"><span>08:00–22:00</span><a href="tel:+85227156622">2715 6622</a></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="pns-store-district" data-district="黃大仙區">
+    <h2>黃大仙區<span>2 間門市</span></h2>
+    <ul class="pns-store-list">
+      <li class="pns-store">
+        <div class="pns-store-main"><b>鑽石山荷里活廣場店</b><span>龍蟠街 3 號荷里活廣場地下</span></div>
+        <div class="pns-store-meta"><span>09:00–22:30</span><a href="tel:+85223203311">2320 3311</a></div>
+      </li><li class="pns-store">
+        <div class="pns-store-main"><b>樂富中心店</b><span>聯合道 198 號樂富中心地下</span></div>
+        <div class="pns-store-meta"><span>08:30–22:00</span><a href="tel:+85223384411">2338 4411</a></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="pns-store-district" data-district="觀塘區">
+    <h2>觀塘區<span>2 間門市</span></h2>
+    <ul class="pns-store-list">
+      <li class="pns-store">
+        <div class="pns-store-main"><b>觀塘 APM 店</b><span>觀塘道 418 號 APM 商場地下</span></div>
+        <div class="pns-store-meta"><span>09:00–22:30</span><a href="tel:+85231481122">3148 1122</a></div>
+      </li><li class="pns-store">
+        <div class="pns-store-main"><b>藍田匯景店</b><span>藍田匯景廣場地下</span></div>
+        <div class="pns-store-meta"><span>08:00–22:00</span><a href="tel:+85223728833">2372 8833</a></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="pns-store-district" data-district="葵青區">
+    <h2>葵青區<span>2 間門市</span></h2>
+    <ul class="pns-store-list">
+      <li class="pns-store">
+        <div class="pns-store-main"><b>葵芳新都會店</b><span>興芳路 223 號新都會廣場地下</span></div>
+        <div class="pns-store-meta"><span>09:00–22:00</span><a href="tel:+85224205511">2420 5511</a></div>
+      </li><li class="pns-store">
+        <div class="pns-store-main"><b>青衣城店</b><span>青敬路 33 號青衣城地下</span></div>
+        <div class="pns-store-meta"><span>09:00–22:00</span><a href="tel:+85224336622">2433 6622</a></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="pns-store-district" data-district="荃灣區">
+    <h2>荃灣區<span>2 間門市</span></h2>
+    <ul class="pns-store-list">
+      <li class="pns-store">
+        <div class="pns-store-main"><b>荃灣廣場店</b><span>大壩街 4 號荃灣廣場地下</span></div>
+        <div class="pns-store-meta"><span>08:30–22:00</span><a href="tel:+85224123311">2412 3311</a></div>
+      </li><li class="pns-store">
+        <div class="pns-store-main"><b>荃灣愉景新城店</b><span>青山公路 398 號愉景新城地下</span></div>
+        <div class="pns-store-meta"><span>09:00–22:00</span><a href="tel:+85224058822">2405 8822</a></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="pns-store-district" data-district="屯門區">
+    <h2>屯門區<span>2 間門市</span></h2>
+    <ul class="pns-store-list">
+      <li class="pns-store">
+        <div class="pns-store-main"><b>屯門市廣場店</b><span>屯門市廣場第 1 期地下</span></div>
+        <div class="pns-store-meta"><span>08:30–22:00</span><a href="tel:+85224521133">2452 1133</a></div>
+      </li><li class="pns-store">
+        <div class="pns-store-main"><b>屯門 V city 店</b><span>屯門鄉事會路 83 號 V city 地下</span></div>
+        <div class="pns-store-meta"><span>09:00–22:00</span><a href="tel:+85224507744">2450 7744</a></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="pns-store-district" data-district="元朗區">
+    <h2>元朗區<span>2 間門市</span></h2>
+    <ul class="pns-store-list">
+      <li class="pns-store">
+        <div class="pns-store-main"><b>元朗大馬路店</b><span>青山公路元朗段 128 號地下</span></div>
+        <div class="pns-store-meta"><span>08:00–22:00</span><a href="tel:+85224782211">2478 2211</a></div>
+      </li><li class="pns-store">
+        <div class="pns-store-main"><b>天水圍嘉湖店</b><span>天恩路 12 號嘉湖銀座地下</span></div>
+        <div class="pns-store-meta"><span>08:30–22:00</span><a href="tel:+85224865533">2486 5533</a></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="pns-store-district" data-district="北區">
+    <h2>北區<span>2 間門市</span></h2>
+    <ul class="pns-store-list">
+      <li class="pns-store">
+        <div class="pns-store-main"><b>上水廣場店</b><span>龍琛路 39 號上水廣場地下</span></div>
+        <div class="pns-store-meta"><span>08:00–22:00</span><a href="tel:+85226712211">2671 2211</a></div>
+      </li><li class="pns-store">
+        <div class="pns-store-main"><b>粉嶺中心店</b><span>一鳴路 8 號粉嶺中心地下</span></div>
+        <div class="pns-store-meta"><span>08:30–22:00</span><a href="tel:+85226754433">2675 4433</a></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="pns-store-district" data-district="大埔區">
+    <h2>大埔區<span>2 間門市</span></h2>
+    <ul class="pns-store-list">
+      <li class="pns-store">
+        <div class="pns-store-main"><b>大埔超級城店</b><span>安邦路 8 號大埔超級城地下</span></div>
+        <div class="pns-store-meta"><span>09:00–22:00</span><a href="tel:+85226653311">2665 3311</a></div>
+      </li><li class="pns-store">
+        <div class="pns-store-main"><b>太和邨店</b><span>太和邨太和商場地下</span></div>
+        <div class="pns-store-meta"><span>08:00–22:00</span><a href="tel:+85226508822">2650 8822</a></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="pns-store-district" data-district="沙田區">
+    <h2>沙田區<span>3 間門市</span></h2>
+    <ul class="pns-store-list">
+      <li class="pns-store">
+        <div class="pns-store-main"><b>沙田新城市廣場店</b><span>沙田正街 18 號新城市廣場 1 期地下</span></div>
+        <div class="pns-store-meta"><span>09:00–22:30</span><a href="tel:+85226913322">2691 3322</a></div>
+      </li><li class="pns-store">
+        <div class="pns-store-main"><b>馬鞍山新港城店</b><span>鞍祿街 18 號新港城中心地下</span></div>
+        <div class="pns-store-meta"><span>09:00–22:00</span><a href="tel:+85226407711">2640 7711</a></div>
+      </li><li class="pns-store">
+        <div class="pns-store-main"><b>沙田第一城店</b><span>得利街 1 號第一城中心地下</span></div>
+        <div class="pns-store-meta"><span>08:00–22:00</span><a href="tel:+85226476622">2647 6622</a></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="pns-store-district" data-district="西貢區">
+    <h2>西貢區<span>2 間門市</span></h2>
+    <ul class="pns-store-list">
+      <li class="pns-store">
+        <div class="pns-store-main"><b>將軍澳 PopCorn 店</b><span>唐賢街 9 號 PopCorn 1 樓</span></div>
+        <div class="pns-store-meta"><span>09:00–22:00</span><a href="tel:+85227518833">2751 8833</a></div>
+      </li><li class="pns-store">
+        <div class="pns-store-main"><b>調景嶺都會駅店</b><span>景嶺路 8 號都會駅地下</span></div>
+        <div class="pns-store-meta"><span>08:30–22:00</span><a href="tel:+85227534411">2753 4411</a></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="pns-store-district" data-district="離島區">
+    <h2>離島區<span>2 間門市</span></h2>
+    <ul class="pns-store-list">
+      <li class="pns-store">
+        <div class="pns-store-main"><b>東涌東薈城店</b><span>達東路 20 號東薈城地下</span></div>
+        <div class="pns-store-meta"><span>09:00–22:00</span><a href="tel:+85221093322">2109 3322</a></div>
+      </li><li class="pns-store">
+        <div class="pns-store-main"><b>愉景灣廣場店</b><span>愉景灣廣場地下</span></div>
+        <div class="pns-store-meta"><span>09:00–21:30</span><a href="tel:+85229872211">2987 2211</a></div>
+      </li>
+    </ul>
+  </section>
+      <div class="pns-empty" id="pns-store-empty" style="display:none">搵唔到相關門市，試下其他關鍵字。</div>
     </div>
   </main>
   <div id="pns-footer"></div>

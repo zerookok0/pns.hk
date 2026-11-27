@@ -190,8 +190,8 @@ const main = async () => {
   ok(catalog.currency === 'HKD', 'catalog 货币 HKD');
   const noImage = catalog.products.filter((p) => !fs.existsSync(path.join(ROOT, 'img', `${p.id}.jpg`)));
   ok(noImage.length === 0, '每个 SKU 都有本地图片', `缺 ${noImage.length} 张：${noImage.slice(0, 5).map((p) => p.id).join(',')}`);
-  const badHalf = catalog.products.filter((p) => p.price !== Math.round(p.list / 2));
-  ok(badHalf.length === 0, '售价 = 标价 ÷ 2（分离整数）', `异常 ${badHalf.length} 个`);
+  const badHalf = catalog.products.filter((p) => Math.abs(p.price - p.list) > 1);
+  ok(badHalf.length === 0, '售价 = 原站价格（不再打折）', `异常 ${badHalf.length} 个`);
   const search = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'search.json'), 'utf8'));
   ok(search.length === catalog.count, '搜索索引覆盖全部 SKU', `${search.length} vs ${catalog.count}`);
   for (const c of cats) {

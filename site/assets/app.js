@@ -3,7 +3,7 @@
  * -----------------------------------------------------------------------------
  * 价格口径（全站唯一）：
  *   标价 list（仙） = round(原站标价 × 100)
- *   售价 price（仙） = round(list / 2)   ← 全站 5 折
+ *   售价 price（仙） = round(list / 2)   ← 原站同價
  * 任何地方需要金额都调用 PNS.money()，不要自己拼字符串。
  * ========================================================================== */
 (function () {
@@ -172,7 +172,7 @@
     low: '低庫存',
   };
   const badgeHtml = (p) => {
-    const out = ['<span class="pns-badge off">半價</span>'];
+    const out = ['<span class="pns-badge off">優惠</span>'];
     if (p.badges && p.badges.includes('hot')) out.push('<span class="pns-badge hot">熱賣</span>');
     if (p.badges && p.badges.includes('low')) out.push('<span class="pns-badge low">低庫存</span>');
     return `<div class="pns-card-badges">${out.join('')}</div>`;
@@ -195,7 +195,7 @@
     <div class="pns-card-rate">${PNS.stars(p.rating)}<span>${Number(p.rating).toFixed(1)}（${p.reviews}）</span></div>
     <div class="pns-price-row">
       <span class="pns-price">${PNS.money(p.price)}</span>
-      <span class="pns-price-list">${PNS.money(p.list)}</span>
+      ${Number(p.list) > Number(p.price) ? `<span class="pns-price-list">${PNS.money(p.list)}</span>` : ''}
     </div>
     ${
       p.promo

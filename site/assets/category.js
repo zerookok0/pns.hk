@@ -133,7 +133,7 @@
     const title = isL1 ? (l1 ? l1.name : '貨品') : meta ? meta.name : '貨品';
     const h1 = document.getElementById('pns-cat-title');
     if (h1) h1.textContent = title;
-    document.title = `${title}｜PNS 網購 5 折`;
+    document.title = `${title}｜PNS 網購`;
     const crumbCat = document.getElementById('pns-crumb-cat');
     if (crumbCat) crumbCat.textContent = l1 ? l1.name : title;
     if (!isL1) {
@@ -145,7 +145,7 @@
       }
     }
     const subEl = document.getElementById('pns-cat-sub');
-    if (subEl) subEl.textContent = `原站分類 ${code} · 全站 5 折`;
+    if (subEl) subEl.textContent = `原站分類 ${code} · 原站同價`;
     paint();
   })();
 })();

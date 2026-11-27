@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>結賬｜PNS 網購 5 折</title>
+  <title>結賬｜PNS 網購</title>
 
   <!-- ① UTM 捕獲：同步內聯，必須最先執行（契約 §3） -->
   <script>
@@ -107,16 +107,12 @@
 
         <div class="pns-panel" style="margin-top:16px">
           <h2>付款方式</h2>
-          <div class="hint">信用卡即時付款（Visa / Mastercard / JCB / American Express），或使用 PayMe / AlipayHK。</div>
+          <div class="hint">信用卡即時付款（Visa / Mastercard / JCB / American Express）。</div>
 
           <div class="pns-radio-row" style="margin-bottom:14px">
-            <label class="pns-radio on">
+            <label class="pns-radio on" style="flex:1 1 100%">
               <input type="radio" name="paymethod" value="card" checked style="margin-top:3px">
               <span style="flex:1"><b>信用卡</b><span>即時扣款 · 3D Secure 驗證</span></span>
-            </label>
-            <label class="pns-radio">
-              <input type="radio" name="paymethod" value="payme" style="margin-top:3px">
-              <span style="flex:1"><b>PayMe / AlipayHK</b><span>手機 App 付款</span></span>
             </label>
           </div>
 
@@ -162,10 +158,7 @@
         <div class="hint" id="pns-order-number">單號 —</div>
         <div class="pns-order-deliver" id="pns-checkout-deliver" style="font-size:12.5px;color:#4a5262;margin-bottom:12px"></div>
         <div class="pns-order-lines" id="pns-checkout-lines"></div>
-        <div class="pns-sum-row" style="margin-top:10px"><span>原價合計</span><span style="text-decoration:line-through" id="pns-checkout-list">HK$0.00</span></div>
-        <div class="pns-sum-row"><span>5 折優惠</span><span style="color:#e2231a" id="pns-checkout-saved">-HK$0.00</span></div>
-        <div class="pns-sum-row"><span>小計</span><span id="pns-checkout-sub">HK$0.00</span></div>
-        <div class="pns-sum-row"><span>運費</span><span id="pns-checkout-ship">免運費</span></div>
+        <div class="pns-sum-row" style="margin-top:10px"><span>商品金額</span><span id="pns-checkout-sub">HK$0.00</span></div>
         <div class="pns-sum-row total"><span>應付總額</span><span id="pns-checkout-total">HK$0.00</span></div>
         <p style="margin-top:14px;font-size:12px;color:#7b8496">
           確認付款即代表你同意

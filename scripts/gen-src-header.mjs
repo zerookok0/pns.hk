@@ -56,12 +56,30 @@ if (!local.has('185-pns-mob-logo-zt-3x.png') && local.has('185-pns-desktop-logo-
     '<e2-media class="media-forceLoad media-sm"><img loading="eager" src="/assets/src/185-pns-desktop-logo-zt.png" alt="PNS"></e2-media>');
 }
 
-/* ---------- 内链改写 ---------- */
+/* ---------- 内链改写：原站别名 → 本站真实路由 ---------- */
+const MAP = {
+  '/foodBeverages': '/c/04000000',
+  '/babyMum': '/c/06000000',
+  '/personalCareHealth': '/c/07000000',
+  '/houseWare': '/c/05000000',
+  '/petCare': '/c/08000000',
+  '/c/own-brands': '/catalog',
+  '/lsc/fortress': '/catalog',
+  '/lsc/watsonswine/watsonswine': '/catalog',
+  '/lf/watsons': '/catalog',
+  '/store-finder': '/stores',
+  '/homepage': '/',
+  '/en/': '/',
+  '/promo/MB_Reward_2026': '/promotions',
+};
 frag = frag
   .replace(/href="zh-hk\/([^"]*)"/g, 'href="/$1"')
   .replace(/href="zh-hk"/g, 'href="/"')
-  .replace(/href="\/([a-zA-Z0-9-]+)\/lc\/(\d{8})"/g, 'href="/c/$2"')
-  .replace(/href="\/static\/overview"/g, 'href="/about"');
+  .replace(/href="\/[^"\/]+\/lc\/(\d{8})"/g, 'href="/c/$1"')
+  .replace(/href="\/[^"\/]+\/[^"\/]+\/c\/(\d{8})"/g, 'href="/c/$1"');
+for (const [from, to] of Object.entries(MAP)) {
+  frag = frag.split(`href="${from}"`).join(`href="${to}"`);
+}
 
 /* ---------- 注入我们的 id / 行为钩子 ---------- */
 frag = frag.replace(/<input([^>]*?)class="([^"]*)"/i, '<input$1id="pns-search-input" class="$2"');
@@ -74,6 +92,13 @@ frag = frag
 
 /* 登录 / 收藏链接指向本站 */
 frag = frag.replace(/(<a class="account-link"[^>]*href=")[^"]*(")/, '$1/login$2');
+
+
+/* 促销条文案：改成「全單免運費 · 當日送達」（原站是滿 $399 免運，本站無門檻） */
+frag = frag
+  .replace(/⭐購物滿\$399即享免費送貨；滿\$100即可免費店取。/g, '全單免運費 · 當日送達 · 門市自取')
+  .replace(/☝🏼㩒入嚟睇下我哋嘅可持續發展概覽啦！/g, '當日達：下午 4 點前落單，即日送到府上')
+  .replace(/全單免運費 · 當日送達 · 門市自取/g, '全單免運費 · 當日送達 · 門市自取');
 
 /* ---------- 只保留需要的 slot（去掉 App 下载下拉、语言弹窗等噪音） ---------- */
 frag = frag.replace(/<cx-page-slot position="DesktopDownloadApp"[\s\S]*?<\/cx-page-slot>/i, '');

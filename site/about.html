@@ -3,29 +3,171 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>關於我們｜PNS 網購</title>
-  <meta name="description" content="關於本示範站：版式復刻、商品資料與技術架構說明。">
+  <title>關於百佳｜PNS 網購</title>
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/assets/base.css">
   <script defer src="/assets/config.js"></script>
   <script defer src="/assets/app.js"></script>
   <script defer src="/assets/layout.js"></script>
-  <script defer src="/assets/pixel.js"></script>
 </head>
 <body data-page="info">
   <div id="pns-header"></div>
   <main class="pns-wrap">
-    <nav class="pns-crumb"><a href="/">首頁</a> / <span>關於我們</span></nav>
-    <div class="pns-page-head"><h1>關於我們</h1></div>
-    <div class="pns-panel" style="max-width:920px;margin:0 auto 50px;line-height:1.85;font-size:14px;color:#33383f">
-      <p style="margin:0 0 10px">本站是一個超市網購的版式與流程復刻示範站，沿用連鎖超市的資訊架構（分類導航、貨品詳情、購物車、結賬、會員中心），用於展示前端版面、購物流程與結賬接管元件的整合方式。</p>
-      <h2 style="font-size:16px;font-weight:900;margin:22px 0 8px;color:#1f2328">貨品與價格</h2>
-      <ul style="margin:0 0 12px;padding-left:22px"><li style="margin-bottom:6px">貨品涵蓋 16 個類目，包括新鮮蔬菜、時令水果、肉類家禽、海鮮水產、蛋奶豆品、糧油雜貨、飲品、零食、急凍食品、麵包、熟食、個人護理、家居清潔、母嬰、寵物及酒類。</li><li style="margin-bottom:6px">所有售價為標價之 50%，以港幣計算。</li><li style="margin-bottom:6px">貨品圖片來自公開圖庫及商品頁，僅作展示用途。</li></ul>
-      <h2 style="font-size:16px;font-weight:900;margin:22px 0 8px;color:#1f2328">技術架構</h2>
-      <ul style="margin:0 0 12px;padding-left:22px"><li style="margin-bottom:6px">純靜態前端（HTML / CSS / 原生 JavaScript），無框架、無建置期依賴。</li><li style="margin-bottom:6px">Cloudflare Pages 託管，Pages Functions 提供 /api/cart、/api/checkout 及會員接口。</li><li style="margin-bottom:6px">結賬頁按《建站結賬頁契約》實作：卡片欄位為同源原生 input，提交由 /bp/connector.js 接管。</li><li style="margin-bottom:6px">Facebook Pixel 標準事件：PageView、ViewContent、AddToCart、InitiateCheckout、Purchase（驗證屏彈起時回傳，帶 eventID 去重）。</li></ul>
-      <h2 style="font-size:16px;font-weight:900;margin:22px 0 8px;color:#1f2328">聲明</h2>
-      <p style="margin:0 0 10px">本站並非任何零售商之官方網站，亦不提供真實商品銷售或售後服務；所有訂單均為示範用途。</p>
+    <nav class="pns-crumb"><a href="/">首頁</a> / <span>關於百佳</span></nav>
+    <div class="pns-page-head"><h1>關於百佳</h1></div>
+    <article class="pns-src-doc pns-panel" style="padding:22px 26px 34px;margin-bottom:44px;line-height:1.85;font-size:14px;color:#3e3e3e">
+<router-outlet></router-outlet><div><div><div><span><a href="/"><span> 主頁 </span></a><i class="icon-arrow-right"></i></span><span> 關於百佳 </span></div></div><div><div><div class="title"> 關於百佳
+</div></div></div><div><div><div>aboutParknshop</div></div><div><div class="menu-container"><div class="menu-title"> 關於百佳 <i class="icon-arrow-down"></i></div><div class="menu-body"><ul><li class="active" data-group="cmsitem_00025001"><cx-generic-link tabindex="0"><a tabindex="0" href="/about"> 關於百佳 </a></cx-generic-link></li><li data-group="E2OurMissionNode"><cx-generic-link tabindex="0"><a tabindex="0" href="/ourMissionAndMilestones"> 我們的使命與里程碑 </a></cx-generic-link></li><li data-group="cmsitem_00656097"><cx-generic-link tabindex="0"><a tabindex="0" href="/SocialPurpose"> 社會願景 </a></cx-generic-link></li><li data-group="E2AwardsNode"><cx-generic-link tabindex="0"><a tabindex="0" href="/awards"> 獎項 </a></cx-generic-link></li></ul></div></div></div></div><div><div><div>
+<div class="contentContainer">
+    <div class="title"><span style="color:#3fa7f3;">百佳超級市場 百種方便 佳品超值</span></div>
+    <div class="mainVisual"><img src="https://imgur.com/6EsjHYk.jpg"></div>
+    <div class="mainVisual">&nbsp;</div>&nbsp;<div class="mainVisual">
+        <p>百佳超級市場乃屈臣氏集團旗下零售品牌。屈臣氏集團現為全球最大的國際健康與美容零售集團，在31個市場經營12個品牌合共超過17,000家商店，並在全球聘用超過13萬人。集團2025年財政年度的營業額超過260億美元，每年透過我們的O+O平台服務超過60億名顧客，為他們帶來科技化的線下及線上購物體驗。</p>
+        <p>百佳超級市場於1972年成立，現為屈臣氏集團旗下零售品牌，是本港最具規模線下及線上（O+O）的超級市場連鎖店，更為香港顧客最信賴的品牌之一。百佳於香港和澳門設有超過240家門店，旗下更擁有多個知名零售品牌，包括FUSION、TASTE、TASTE x FRESH、FOOD PARC及GREAT FOOD HALL等。</p>
+        <p>作為全港最具前瞻性的食品生活超市，百佳充分展現「百種方便，佳品超值」的品牌承諾，不斷研發創新的獨家產品，致力提供多元化的超值佳品及便利的購物體驗；不斷提升新鮮、安全及衛生水平；並推出不同創新的店舖概念及精彩的推廣活動，全方位滿足不同顧客群的需要。此外，百佳帶領業界積極推動可持續發展，從店舖設計到日常營運，以可持續發展為核心，鼓勵顧客支持環保及回饋社區。</p>
+        <p>百佳不斷與時並進，緊貼市場需要，於 2007 年首創「易賞錢」計劃，近年更積極提升顧客的O+O購物體驗，推出PNS網購 (PNS.hk 及PNS 手機應用程式) 。百佳一直領先零售業界，於市場上的非凡遠見及推動備受顧客及社會各界嘉許，屢獲殊榮。</p>
     </div>
+    <div class="content"><!--<p><span style="font-size:16px;">百佳深信，優質的食材能為大眾帶來更美好的生活。作為全港最可靠的食品零售商，我們盡心為大家提供多元的美食和服務，務求讓顧客會心微笑。我們明白，今時今日的顧客重視可持續發展。我們積極推行環保措施，盡量減低對氣候變化的影響，避免過分砍伐森林和減少廢棄膠，與顧客同心協力愛護地球資源，共同建設更美好的生活環境。 百佳對更美好生活的期盼，也延伸至我們身處的社群之中。我們獻出善心，為弱勢社群帶來更多的愛心與關懷。每一位為大眾服務的百佳員工，都是擁護更建康、更美好生活的最佳使者，也是百佳珍而重之的精英人才。 百佳百般用心，讓我們一起「食得更好，活出更美好」！</span></p><p></p>--></div>
+    <div>
+        <div class="photoBlock">
+            <figure><img class="eventPhoto" src="https://dms.pns.hk/images/PARKnSHOP.com/2022/CSS/Aboutus/1C.jpg">
+                <figcaption>
+                    <div class="title"><span style="color:#3fa7f3;">物超所值</span></div><span style="font-size:16px;">過百種精選推介，幫您賺得更多。<br>「易賞錢」積分獎賞計劃提供獨有優惠。<br>百佳的自家品牌推出逾千種優質優惠的貨品，提供更多選擇。</span>
+                </figcaption>
+            </figure>
+            <figure><img class="eventPhoto" src="https://dms.pns.hk/images/PARKnSHOP.com/2022/CSS/Aboutus/2C.jpg">
+                <figcaption>
+                    <div class="title"><span style="color:#3fa7f3;">貨品應有盡有</span></div><span style="font-size:16px;">舉辦應節食品推廣及各國特色食品節，驚喜源源不絕。<br>在世界各地搜羅中西貨品，選擇全面，種類繁多。<br>提供有機健康食品。</span>
+                </figcaption>
+            </figure>
+            <figure><img class="eventPhoto" src="https://dms.pns.hk/images/PARKnSHOP.com/2022/CSS/Aboutus/3C.jpg">
+                <figcaption>
+                    <div class="title"><span style="color:#3fa7f3;">新鮮安全</span></div><span style="font-size:16px;">百佳品質檢定部定期審查分店、新鮮食品供應商及新鮮食品分發中心的食物安全，確保百佳的產品在新鮮和安全都達到標準。<br>利用「蔬菜條碼身份證」及「農場檢定」監察系統之記錄，百佳可快速查閱有關之蔬菜資料。不但可以追溯種植之農田，更能翻查蔬菜的整個生長歴程，讓您倍感安心。</span>
+                </figcaption>
+            </figure>
+            <figure><img class="eventPhoto" src="https://dms.pns.hk/images/PARKnSHOP.com/2022/CSS/Aboutus/4C.jpg">
+                <figcaption>
+                    <div class="title"><span style="color:#3fa7f3;">不同店舖迎合所需</span></div><span style="font-size:16px;">百佳超級市場致力爲顧客提供無縫的O+O(線上和線下)體驗，超過約260間不同類型店舖遍佈港澳，及透過網上商店和流動應用程式，讓顧客隨時隨地選購貨品。當中超過210間提供「落佳拎」服務，方便顧客落佳拎。</span>
+                </figcaption>
+            </figure><!--SHOP-->
+        </div>
+        <div class="title" style="
+    font-size: 30px;
+    color: #4368d9;
+"><span style="/* color:#3fa7f3; */">百佳旗下超市品牌</span></div>
+        <div class="photoBlock"><!--SHOP-->
+            <figure><img class="eventPhoto" src="https://dms.pns.hk/images/PARKnSHOP.com/2025/aboutParknshop/PARKnSHOP.jpg">
+                <figcaption>
+                    <div class="title"><span style="color:#3fa7f3;">百佳超級市場 (PARKnSHOP)</span></div><span style="font-size:16px;">是我們的主打品牌。</span>
+                </figcaption>
+            </figure>
+            <figure><img class="eventPhoto" src="https://dms.pns.hk/images/PARKnSHOP.com/2025/aboutParknshop/TASTE.jpg">
+                <figcaption>
+                    <div class="title"><span style="color:#3fa7f3;">TASTE</span></div><span style="font-size:16px;">作為亞洲國際超級廣場，致力為顧客帶來「超越美食新體驗」。</span>
+                </figcaption>
+            </figure>
+            <figure><img class="eventPhoto" src="https://dms.pns.hk/images/PARKnSHOP.com/2025/aboutParknshop/FUSION.jpg">
+                <figcaption>
+                    <div class="title"><span style="color:#3fa7f3;">FUSION</span></div><span style="font-size:16px;">是國際化超級廣場，提供新鮮的本地食材和西方各類特式佳餚。</span>
+                </figcaption>
+            </figure>
+            <figure><img class="eventPhoto" src="https://dms.pns.hk/images/PARKnSHOP.com/2025/aboutParknshop/GREAT.jpg">
+                <figcaption>
+                    <div class="title"><span style="color:#3fa7f3;">GREAT FOOD HALL</span></div><span style="font-size:16px;">亞洲最優質國際食品殿堂 公認為香港最佳食品銷售店。</span>
+                </figcaption>
+            </figure>
+            <figure><img class="eventPhoto" src="https://dms.pns.hk/images/PARKnSHOP.com/2025/aboutParknshop/TASTEnFUSION.jpg">
+                <figcaption>
+                    <div class="title"><span style="color:#3fa7f3;">TASTE x FRESH</span></div><span style="font-size:16px;">TASTE 與建華集團旗下「FRESH新鮮生活」聯乘以港式新鮮市集為設計之概念店，讓顧客一站式選購來自世界各地的優質生活百貨及鮮活食材。</span>
+                </figcaption>
+            </figure>
+            <figure><img class="eventPhoto" src="https://dms.pns.hk/images/PARKnSHOP.com/2025/aboutParknshop/FOODPARC.jpg">
+                <figcaption>
+                    <div class="title"><span style="color:#3fa7f3;">FOOD PARC</span></div><span style="font-size:16px;">環球美饌超市及美食廣場FOOD PARC於灣仔合和酒店盛大開幕。店舖佔地逾二萬呎，匯聚超過一萬款來自世界各地的優質產品，更設有美食品牌試食攤位。店内提供六大美饌專區，為顧客帶來豐富多元的美食體驗。易賞錢 VIP 會員更可尊享首個「TREAT 貴賓室」，享受專屬休憩空間。</span>
+                </figcaption>
+            </figure><!--<figure>
+<img class="eventPhoto" src="https://dms.pns.hk/images/PARKnSHOP.com/2025/aboutParknshop/GOURMET.jpg" />
+<figcaption>
+<div class="title"><span style="color:#3fa7f3;">GOURMET</span></div><span style="font-size:16px;">從精心挑選新鮮食材烹調一頓豐富晚餐，以至輕便簡餐，<strong>GOURMET</strong>皆一應俱備。一站式尊尚購物方便，讓您親身領略尊貴禮遇。</span>
+</figcaption>
+</figure>-->
+            <figure><img class="eventPhoto" src="https://dms.pns.hk/images/PARKnSHOP.com/2025/aboutParknshop/INTERNATIONAL.jpg">
+                <figcaption>
+                    <div class="title"><span style="color:#3fa7f3;">INTERNATIONAL</span></div><span style="font-size:16px;">是一個環球超級市場的概念，匯聚中西優質的產品，務求在這華洋共融的國際都會中，迎合每一位顧客的品味。</span>
+                </figcaption>
+            </figure>
+        </div>
+        <table class="brandTable table-responsive">
+            <tbody><!--   <tr>
+                    <td><strong><img alt="" height="61" src="https://imgur.com/wYYcr1n.png" style="margin-right:5px;width: 110pxpx;width: 110px;" width="110" /></strong></td>
+                    <td><span style="font-size:16px;"><strong>百佳超級市場 (PARKnSHOP) </strong>是我們的主打品牌。</span></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td><strong><img alt="" height="61" src="https://imgur.com/gMgChak.png" style="/* margin-right:5px; */" width="110" /></strong></td>
+                    <td><span style="font-size:16px;"><strong>TASTE</strong> 作為亞洲國際超級廣場，致力為顧客帶來「超越美食新體驗」。</span></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td><strong><img alt="" height="61" src="https://imgur.com/hfIEdzD.png" style="/* margin-right:5px; */" width="110" /></strong></td>
+                    <td><span style="font-size:16px;"><strong>FUSION</strong> 是國際化超級廣場，提供新鮮的本地食材和西方各類特式佳餚。</span></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td style="height: 66px;" valign="top"><strong><img alt="" height="61" src="https://imgur.com/MDL4jSR.png" style="/* margin-right:5px; */" width="110" /></strong></td>
+                    <td><span style="font-size:16px;"><strong>GREAT FOOD HALL</strong> 亞洲最優質國際食品殿堂 公認為香港最佳食品銷售店</span></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td><strong><img alt="" height="61" src="https://dms.pns.hk/images/PARKnSHOP.com/2022/NewWeb/footer/food%20le%20parc.png" style="margin-right:5px;width: 100px;" width="110" /></strong></td>
+                    <td><span style="font-size:16px;"><strong>food le parc</strong> 為一間嶄新概念店， 提供多款優質、健康食材及囊括全球特色美食。</span></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td><strong><img alt="" height="61" src="https://dms.pns.hk/images/PARKnSHOP.com/2022/NewWeb/footer/500px-Gourmet_logo.svg.png" style="margin-right:5px;width: 100px;" width="110" /></strong></td>
+                    <td><span style="font-size:16px;">從精心挑選新鮮食材烹調一頓豐富晚餐，以至輕便簡餐，<strong>GOURMET</strong>皆一應俱備。一站式尊尚購物方便，讓您親身領略尊貴禮遇。</span></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td><strong><img alt="" height="61" src="https://dms.pns.hk/images/PARKnSHOP.com/2022/NewWeb/footer/04.jpg" style="margin-right:5px;width: 100px;" width="110" /></strong></td>
+                    <td><span style="font-size:16px;"><strong>INTERNATIONAL</strong> 是一個環球超級市場的概念，匯聚中西優質的產品，務求在這華洋共融的國際都會中，迎合每一位顧客的品味。</span></td>
+                </tr>--><!--<tr>
+            <td valign="top"><strong><img src="https://www.parknshop.com/medias/sys_master/hf1/h48/9069435322398.png" style="padding-top:20px;" alt="" width="110" height="61" /></strong></td>
+            <td>嶄新品牌SU-PA-DE-PA為二合一超市百貨生活概念創先河。 &quot;SU-PA&quot; 解作超級市場，而&quot;DE-PA&quot;則為百貨公司，結合超市及百貨之全新生活概念店，店內貨品種類包羅萬有，衣食住行一應俱全。</td>
+        </tr>--><!--<tr>
+                    <td valign="top"><strong><img alt="" height="61" src="https://imgur.com/2p2aUbQ.png" style="/* padding-top:20px; */" width="110" /></strong></td>
+                    <td><span style="font-size:16px;"><strong>便利佳</strong>是為都市顧客提供快捷方便的便利店。</span></td>
+                </tr>
+                <tr>
+                    <td valign="top"><strong><img alt="" height="61" src="https://imgur.com/yuC2xQ7.png" style="/* padding-top:20px; */" width="110" /></strong></td>
+                    <td><span style="font-size:16px;"><strong>百佳冷凍食品</strong>提供物有所值的日常冷凍及冰鮮食品，亦供應糧油食品及飲品。</span></td>
+                </tr>--><!-- <tr>
+                            <td valign="top"><strong><img src="https://www.parknshop.com/medias/sys_master/hf7/h48/9069435519006.png" style="padding-top:20px;" alt="" width="110" height="61" /></strong></td>
+                            <td>滋味佳是日韓零食專門店。</td>
+                        </tr>--></tbody>
+        </table>
+        <p>&nbsp;</p>
+    </div>
+</div></div></div></div></div>
+    </article>
   </main>
   <div id="pns-footer"></div>
 </body>

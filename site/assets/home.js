@@ -107,7 +107,7 @@
 </div>
 
 <section class="pns-section pns-quick">
-  <div class="pns-quick-head">PNS 網購<span style="font-size:13px;font-weight:400;color:#9b9b9b">全站 5 折 · 買滿 $399 免運費</span><a class="more" href="/catalog" style="margin-left:auto;font-size:13px;font-weight:500;color:#3f5ab5">全部分類 ${PNS.layout.icon('chevron')}</a></div>
+  <div class="pns-quick-head">PNS 網購<span style="font-size:13px;font-weight:400;color:#9b9b9b">全單免運費 · 當日送達</span><a class="more" href="/catalog" style="margin-left:auto;font-size:13px;font-weight:500;color:#3f5ab5">全部分類 ${PNS.layout.icon('chevron')}</a></div>
   <div class="pns-quick-row">
     ${tiles
       .map(
@@ -119,6 +119,26 @@
       .join('')}
   </div>
 </section>
+
+${(data.focus || []).length
+      ? `<section class="pns-section pns-focus">
+  <div class="pns-section-head">
+    <h2>焦點推介</h2>
+    <span class="sub">品牌旗艦店 · 點圖即入</span>
+    <a class="more" href="/catalog">全部品牌 ${PNS.layout.icon('chevron')}</a>
+  </div>
+  <div class="pns-focus-grid">
+    ${data.focus
+      .map(
+        (f) => `<a class="pns-focus-card" href="${f.href}">
+          <img src="${f.image}" alt="${PNS.esc(f.title)}" loading="lazy">
+          <div class="pns-focus-meta"><b>${PNS.esc(f.title)}</b><span>${PNS.esc(f.sub || '')}</span></div>
+        </a>`
+      )
+      .join('')}
+  </div>
+</section>`
+      : ''}
 
 ${rails
   .map(
@@ -138,7 +158,7 @@ ${rails
 <section class="pns-section">
   <div class="pns-section-head"><h2>點解揀 PNS 網購</h2></div>
   <div class="pns-services">
-    <div class="pns-service"><span class="ico">${PNS.layout.icon('tag')}</span><div><b>全站 5 折</b><span>所有貨品一律半價，唔使等優惠券</span></div></div>
+    <div class="pns-service"><span class="ico">${PNS.layout.icon('tag')}</span><div><b>當日達</b><span>下午 4 點前落單，即日送到府上</span></div></div>
     <div class="pns-service"><span class="ico">${PNS.layout.icon('clock')}</span><div><b>4 點前落單即日送</b><span>全港 18 區，最快 3 小時到家</span></div></div>
     <div class="pns-service"><span class="ico">${PNS.layout.icon('store')}</span><div><b>60+ 門市自取</b><span>免運費，落單後 2 小時可取</span></div></div>
     <div class="pns-service"><span class="ico">${PNS.layout.icon('shield')}</span><div><b>唔新鮮即退</b><span>生鮮貨品不滿意，原銀奉還</span></div></div>

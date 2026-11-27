@@ -100,7 +100,7 @@
     host.innerHTML = `
 <div class="pns-topbar">
   <div class="pns-wrap">
-    <span class="pns-promo-line">全站 5 折 · 買滿 HK$399 免運費 · 當日送達</span>
+    <span class="pns-promo-line">全單免運費 · 當日送達 · 門市自取</span>
     <div class="pns-topbar-sp">
       <a href="/delivery">送貨及自取</a>
       <a href="/stores">門市位置</a>
@@ -418,7 +418,7 @@
   <h3>選擇送貨地區</h3>
   <div class="pns-modal-body">
     <p style="font-size:12.5px;color:#7b8496;margin:0 0 14px">
-      全港 18 區均可送貨；離島及偏遠地區需次日送達。買滿 HK$399 免運費。
+      全港 18 區均可送貨；離島及偏遠地區需次日送達。全單免運費，不另收運費。
     </p>
     <div class="pns-field" style="margin-bottom:12px">
       <label for="pns-loc-district">地區</label>

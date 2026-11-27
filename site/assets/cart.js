@@ -7,11 +7,11 @@
 
   const ship = () => {
     const s = CFG.ship || {};
-    const free = Number(s.freeThreshold) || 39900;
-    const fee = Number(s.fee) || 4000;
+    const free = Number(s.freeThreshold) || 0;
+    const fee = Number(s.fee) || 0;
     const mode = (PNS.cookie('pns_shipmode') || 'delivery') === 'pickup' ? 'pickup' : 'delivery';
     const sub = PNS.cart.subtotal();
-    const shipping = mode === 'pickup' || sub === 0 || sub >= free ? 0 : fee;
+    const shipping = 0; // 全单免运
     return { free, fee, mode, sub, shipping, freeLeft: Math.max(0, free - sub) };
   };
 
@@ -24,7 +24,7 @@
     if (!items.length) {
       root.innerHTML = `<div class="pns-empty" style="background:#fff;border-radius:12px;box-shadow:0 1px 2px rgba(23,28,48,.06)">
         <h2>購物車未有貨品</h2>
-        <p>全站 5 折 · 買滿 HK$399 免運費</p>
+        <p>全單免運費 · 當日送達</p>
         <p style="margin-top:18px"><a class="pns-btn" href="/catalog">開始選購</a></p>
       </div>`;
       PNS.syncCartBadge();
@@ -80,7 +80,6 @@
       </label>
     </div>
     <div class="pns-sum-row"><span>原價合計</span><span style="text-decoration:line-through">${PNS.money(listTotal)}</span></div>
-    <div class="pns-sum-row"><span>5 折優惠</span><span style="color:#e2231a">-${PNS.money(listTotal - sub)}</span></div>
     <div class="pns-sum-row"><span>小計</span><span>${PNS.money(sub)}</span></div>
     <div class="pns-sum-row"><span>運費${mode === 'pickup' ? '（自取）' : ''}</span><span>${
       shipping === 0 ? '免運費' : PNS.money(shipping)

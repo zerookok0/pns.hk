@@ -123,7 +123,7 @@ if (USE_REAL) {
 
     const listCents = Math.round((Number(p.listReal) || Number(p.priceReal) || 0) * 100);
     if (!listCents) continue;
-    const sale = Math.round(listCents / 2);
+    const sale = listCents; // 按原站价格，不再打折
 
     const stock = between(6, 240, r);
     const badges = [];
@@ -185,7 +185,7 @@ if (!USE_REAL) {
 
         const delta = variant && r() > 0.65 ? Math.round(r() * 8 * 100) / 100 : 0;
         const listCents = Math.round((priceHkd + delta) * 100);
-        const sale = Math.round(listCents / 2);
+        const sale = listCents; // 按原站价格，不再打折
 
         const name = variant ? `${base}（${variant}）` : base;
         const code = (MAP[cat.slug] || (() => '04040000'))(name + ' ' + brand);
@@ -336,7 +336,7 @@ const hero = [
   {
     image: '/assets/src/HB-Food-Vitasoy50-20261203-C.png',
     href: '/c/04010000',
-    imageAlt: '維他奶 半價',
+    imageAlt: '維他奶優惠',
     theme: 'yellow',
   },
   {
@@ -380,11 +380,22 @@ const tiles = [
 const home = {
   hero,
   tiles,
+  /* 首页「焦點推介」：原站第二屏的可点击品牌图墙（banner 取自原站 dms.pns.hk） */
+  focus: [
+    { image: '/assets/src/brand-vitasoy.jpg', title: '維他奶', sub: '豆奶 · 檸檬茶 · 荳奶', href: '/c/04010000' },
+    { image: '/assets/src/brand-nissin.jpg', title: '日清', sub: '合味道 · 出前一丁', href: '/c/04040000' },
+    { image: '/assets/src/brand-swire.jpg', title: '太古', sub: '糖 · 飲品 · 醬料', href: '/c/04150000' },
+    { image: '/assets/src/brand-pepsico.jpg', title: '百事', sub: '汽水 · 零食', href: '/c/04070000' },
+    { image: '/assets/src/brand-nestle.jpg', title: '雀巢', sub: '咖啡 · 雪糕 · 奶粉', href: '/c/04010000' },
+    { image: '/assets/src/brand-campbell.jpg', title: '金寶湯', sub: '湯品 · 醬汁', href: '/c/04060000' },
+    { image: '/assets/src/brand-golden.jpg', title: '金像牌', sub: '麵粉 · 烘焙', href: '/c/04040000' },
+    { image: '/assets/src/brand-wanchai.jpg', title: '灣仔碼頭', sub: '水餃 · 點心', href: '/promotions' },
+  ],
   rails: [
     {
       key: 'best',
       title: '易賞錢會員價',
-      sub: '會員專享 · 全站再 5 折',
+      sub: '會員專享價 · 每日更新',
       href: '/c/' + RAIL_BEST[0],
       items: RAIL_BEST.flatMap((c, i) => pickFrom(c, 10, 'a' + i)).slice(0, 20),
     },
@@ -397,8 +408,8 @@ const home = {
     },
     {
       key: 'half',
-      title: '半價專區 · 慳到盡',
-      sub: '全站貨品一律 5 折',
+      title: '精選優惠 · 每日更新',
+      sub: '精選優惠 · 每日更新',
       href: '/promotions',
       items: RAIL_HALF.flatMap((c, i) => pickFrom(c, 10, 'e' + i)).slice(0, 20),
     },
@@ -411,7 +422,7 @@ const home = {
     },
   ],
   services: [
-    { icon: 'truck', title: '買滿 $399 免運費', text: '未滿亦可加 $40 送貨' },
+    { icon: 'truck', title: '全單免運費', text: '落單即免運，無門檻' },
     { icon: 'clock', title: '當日送達', text: '下午 4 點前落單，即日送到' },
     { icon: 'store', title: '門市自取', text: '240+ 門市，2 小時後可取' },
     { icon: 'shield', title: '品質保證', text: '唔新鮮即退，無條件退款' },

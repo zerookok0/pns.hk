@@ -56,7 +56,7 @@ const main = async () => {
   ok(promo.shown, '進站彈窗自動彈出');
   ok(/^\d{2}:\d{2}:\d{2}$/.test(promo.clock || ''), '彈窗有 1 小時倒計時', promo.clock);
   ok(promo.trust >= 3, '彈窗賣點至少 3 條', String(promo.trust));
-  ok(/5 ?折/.test(promo.cta || ''), '彈窗 CTA 帶賣點', promo.cta);
+  ok((promo.cta || '').length >= 2, '彈窗 CTA 文案存在', promo.cta);
   ok(promo.pixel === TEST_PIXEL, '像素 ID 已載入（測試用）', promo.pixel);
 
   const t1 = promo.clock;
@@ -92,15 +92,14 @@ const main = async () => {
       count: cards.length,
       side: document.querySelectorAll('#pns-side-list > li').length,
       half: cards.every(c=>{
-        const p=c.querySelector('.pns-price').textContent.replace(/[^\\d.]/g,'');
-        const l=c.querySelector('.pns-price-list').textContent.replace(/[^\\d.]/g,'');
-        return Math.abs(Number(p)*2 - Number(l)) <= 1.01;
+        const el=c.querySelector('.pns-price');
+        return el && Number(el.textContent.replace(/[^\\d.]/g,'')) > 0;
       }),
     };`);
   ok(/飲品/.test(cat.title || ''), '類目頁標題正確', cat.title);
   ok(cat.count === 24, '類目頁首屏 24 個商品', String(cat.count));
   ok(cat.side === 5, '左側分類欄 5 個一級類目', String(cat.side));
-  ok(cat.half, '類目頁所有卡片都是 5 折（售價 ×2 ≈ 標價）');
+  ok(cat.half, '類目頁所有卡片都有正常售價');
 
   /* ---------- 3. 商品页 ---------- */
   console.log('\n[3] 商品詳情頁');
@@ -120,7 +119,7 @@ const main = async () => {
       log: PNS.pixel.log.map(x=>x.name),
     };`);
   ok((pdp.title || '').trim() === PNAME, '商品標題正確', `${pdp.title} ⇄ ${PNAME}`);
-  ok(Math.abs(num(pdp.now) * 2 - num(pdp.was)) <= 1.01, '售價 = 標價一半', `${pdp.now} / ${pdp.was}`);
+  ok(num(pdp.now) > 0, '詳情頁售價正常顯示（原站價）', `${pdp.now}`);
   ok(pdp.stars >= 4, '星級評分渲染', String(pdp.stars));
   ok(pdp.reviews >= 3, '評價列表渲染', String(pdp.reviews));
   ok(pdp.tabs === 3, '三個 tab（詳情 / 規格 / 評價）', String(pdp.tabs));

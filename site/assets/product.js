@@ -60,8 +60,8 @@
     <div class="pns-pdp-price-box">
       <div class="pns-pdp-price">
         <span class="now">${PNS.money(p.price)}</span>
-        <span class="was">${PNS.money(p.list)}</span>
-        <span class="save">慳 ${PNS.money(p.list - p.price)}（5 折）</span>
+        ${Number(p.list) > Number(p.price) ? `<span class="was">${PNS.money(p.list)}</span>` : ''}
+        ${Number(p.list) > Number(p.price) ? `<span class="save">慳 ${PNS.money(p.list - p.price)}</span>` : ''}
       </div>
       ${
         p.promo
@@ -73,7 +73,7 @@
       }
       <div class="pns-pdp-badges">
         ${(p.badges || []).map((b) => `<span>${PNS.layout.icon('shield')}${badgeMap[b] || b}</span>`).join('')}
-        <span>${PNS.layout.icon('truck')}買滿 HK$399 免運費</span>
+        <span>${PNS.layout.icon('clock')}當日達 · 落單即送</span>
       </div>
     </div>
 
@@ -102,7 +102,7 @@
 <div class="pns-buybar">
   <div>
     <div class="now">${PNS.money(p.price)}</div>
-    <div class="was">${PNS.money(p.list)}</div>
+    
   </div>
   <button class="pns-btn" id="pns-buybar-add">加入購物車</button>
   <button class="pns-btn red" id="pns-buybar-buy">立即購買</button>
@@ -121,8 +121,8 @@
     <ul style="font-size:13.5px;color:#4a5262;line-height:2;margin:14px 0 0;padding-left:20px">
       <li>品牌：${PNS.esc(p.brand)}　規格：${PNS.esc(p.size)}</li>
       <li>類目：${PNS.esc(p.catName)}　貨品編號：${p.sku}</li>
-      <li>全站 5 折：原價 ${PNS.money(p.list)}，現售 ${PNS.money(p.price)}</li>
-      <li>買滿 HK$399 免運費；未滿加 HK$40 送貨費</li>
+      <li>售價 ${PNS.money(p.price)}（與原站同價）</li>
+      <li>當日達：下午 4 點前落單，即日送到（全單免運費）</li>
       <li>生鮮貨品不滿意可即日退款（需保留包裝）</li>
     </ul>
   </div>
@@ -135,7 +135,7 @@
       <div><dt>規格</dt><dd>${PNS.esc(p.size)}</dd></div>
       <div><dt>貨品編號</dt><dd>${p.sku}</dd></div>
       <div><dt>類目</dt><dd>${PNS.esc(p.catName)}</dd></div>
-      <div><dt>原價</dt><dd>${PNS.money(p.list)}</dd></div>
+      ${Number(p.list) > Number(p.price) ? `<div><dt>原價</dt><dd>${PNS.money(p.list)}</dd></div>` : ''}
       <div><dt>售價</dt><dd style="color:#e2231a;font-weight:800">${PNS.money(p.price)}</dd></div>
       <div><dt>庫存</dt><dd>${p.stock} 件</dd></div>
       <div><dt>送貨</dt><dd>全港 18 區，即日／次日送達</dd></div>

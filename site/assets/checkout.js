@@ -40,9 +40,9 @@
   const listTotal = items.reduce((n, it) => n + (it.list || it.price * 2) * it.qty, 0);
   const mode = (PNS.cookie('pns_shipmode') || 'delivery') === 'pickup' ? 'pickup' : 'delivery';
   const shipCfg = CFG.ship || {};
-  const freeThreshold = Number(shipCfg.freeThreshold) || 39900;
-  const shipFee = Number(shipCfg.fee) || 4000;
-  const shipping = mode === 'pickup' || sub === 0 || sub >= freeThreshold ? 0 : shipFee;
+  const freeThreshold = 0; // 全场免运
+  const shipFee = 0; // 无运费
+  const shipping = 0; // 全单免运
   const total = sub + shipping;
   const totalAmount = money(total);
 
@@ -65,8 +65,6 @@
       : '<div class="pns-order-line"><span>購物車未有貨品</span><b>HK$0.00</b></div>';
   }
   setText('pns-order-number', '單號 ' + orderNumber);
-  setText('pns-checkout-list', money(listTotal));
-  setText('pns-checkout-saved', '-' + money(listTotal - sub));
   setText('pns-checkout-sub', money(sub));
   setText('pns-checkout-ship', shipping === 0 ? (mode === 'pickup' ? '門市自取' : '免運費') : money(shipping));
   setText('pns-checkout-total', totalAmount);

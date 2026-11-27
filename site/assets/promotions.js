@@ -34,7 +34,7 @@
     all = lists
       .flat()
       .filter(Boolean)
-      .filter((p) => p.promo || p.price <= p.list / 2)
+      .filter((p) => p.promo || p.rating >= 4.3)
       .sort((a, b) => b.rating - a.rating);
     paint();
   })();
