@@ -187,6 +187,27 @@
 </section>`;
 
     PNS.byId([p].concat(siblings));
+
+    /* 评价：用全站评价库（data/reviews.json）填充，星级分布按真实评分推导 */
+    PNS.loadJSON('/data/reviews.json').then((rv) => {
+      const list = rv && rv.byId && rv.byId[p.id];
+      if (!Array.isArray(list) || !list.length) return;
+      const box = document.querySelector('[data-pane="review"] .pns-reviews > div:last-child');
+      if (!box) return;
+      box.innerHTML = list
+        .map(
+          (r) => `<div class="pns-review">
+        <div class="pns-review-head">
+          <span class="who">${PNS.esc(r.n)}</span>
+          <span class="pns-stars">${PNS.stars(r.r)}</span>
+          <span class="when">${PNS.esc(r.d)}</span>
+        </div>
+        <p>${PNS.esc(r.t)}</p>
+        <div class="meta">${r.v ? '✓ 已驗證購買' : '未驗證'} · ${r.h} 人覺得有幫助</div>
+      </div>`
+        )
+        .join('');
+    });
     bind(p);
     try {
       PNS.pixel && PNS.pixel.viewContent && PNS.pixel.viewContent(p);
