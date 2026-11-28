@@ -51,7 +51,7 @@
 
   /* ---------------- 头 / 尾 ---------------- */
   const navItems = (cats, active) => {
-    // 原站口径：一级 5 个，悬停展开二级（共 44 个，我们站内有货的 30 个）
+    // 參考站口径：一级 5 个，悬停展开二级（共 44 个，我们站内有货的 30 个）
     const item = (c) => {
       const subs = c.subs || [];
       const mega = subs.length
@@ -84,7 +84,7 @@
     const user = await L.me();
     const cartCount = PNS.cart.count();
 
-    /* 优先用原站真实壳（/partials/header.html = pns.hk 的 header + navigation DOM） */
+    /* 优先用參考站真实壳（/partials/header.html = pns.hk 的 header + navigation DOM） */
     let shell = '';
     try {
       const res = await fetch('/partials/header.html', { credentials: 'same-origin' });
@@ -195,7 +195,7 @@
   L.renderFooter = async () => {
     const host = document.getElementById('pns-footer');
     if (!host) return;
-    /* 优先用原站真实页脚 */
+    /* 优先用參考站真实页脚 */
     try {
       const res = await fetch('/partials/footer.html', { credentials: 'same-origin' });
       if (res.ok) {
@@ -209,8 +209,8 @@
     <div class="pns-footer-top">
       <div>
         <img src="/assets/logo-pns-white.svg" alt="PARKnSHOP" width="176" height="40" style="margin-bottom:12px">
-        <p class="about">PARKnSHOP 網購（本站為版式復刻展示站）<br>
-        全站貨品一律 5 折，價格以結賬頁為準。<br>
+        <p class="about">PARKnSHOP 網購<br>
+        全單免運費，價格以結賬頁為準。<br>
         客戶服務熱線：+852 2606 8899（每日 09:00–21:00）</p>
         <div class="pays"><span>VISA</span><span>Mastercard</span><span>JCB</span><span>AMEX</span><span>PayMe</span><span>AlipayHK</span></div>
       </div>
@@ -248,18 +248,18 @@
       </div>
     </div>
     <div class="pns-footer-bottom">
-      <span>© ${new Date().getFullYear()} PNS 網購復刻站</span>
-      <span>本頁面僅作版式與流程示範，並非 PARKnSHOP 官方網站。</span>
+      <span>© ${new Date().getFullYear()} PNS 網購</span>
+      
     </div>
   </div>
 </footer>`;
   };
 
-  /* ---------------- 原站壳的交互接管 ---------------- */
+  /* ---------------- 參考站壳的交互接管 ---------------- */
   function bindSrcHeader(cats, active, user, cartCount) {
     const q = (s) => document.querySelector(s);
 
-    /* 搜索：原站壳没有 form，Enter / 按钮都跳 /search */
+    /* 搜索：站殼沒有 form，Enter / 按钮都跳 /search */
     const input = q('#pns-search-input');
     const go = () => {
       const v = (input && input.value || '').trim();
@@ -287,7 +287,7 @@
     }
     document.querySelectorAll('[data-pns-cart-count]').forEach((el) => (el.textContent = String(cartCount)));
 
-    /* 汉堡：直接进全部分类（原站是整屏菜单，这里先保证可用） */
+    /* 汉堡：直接进全部分类（參考站是整屏菜单，这里先保证可用） */
     const burger = q('#pns-burger');
     if (burger) {
       burger.addEventListener('click', (e) => {

@@ -1344,3 +1344,71 @@ body {
 @media (max-width: 767px) {
   .pns-mcart b[data-pns-cart-count] { font-size: 12px !important; min-width: 18px; height: 18px; }
 }
+
+
+/* ---------------- 分类 chips 对齐（统一盒模型，消除 .on 状态错位） ---------------- */
+.pns-subchips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pns-subchip,
+.pns-chips .pns-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+  height: 36px;
+  padding: 0 14px;
+  line-height: 1;
+  border: 1.5px solid var(--pns-line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--pns-ink-2);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pns-subchip em,
+.pns-chips .pns-chip em { font-style: normal; font-size: 11.5px; color: var(--pns-muted); line-height: 1; }
+.pns-subchip:hover,
+.pns-chips .pns-chip:hover { border-color: var(--pns-blue-d); color: var(--pns-blue-d); }
+.pns-subchip.on,
+.pns-chips .pns-chip.on {
+  background: var(--pns-blue-d);
+  border-color: var(--pns-blue-d);
+  color: #fff;
+}
+.pns-subchip.on em,
+.pns-chips .pns-chip.on em { color: rgba(255, 255, 255, 0.8); }
+@media (max-width: 767px) {
+  .pns-subchip,
+  .pns-chips .pns-chip { height: 40px; padding: 0 14px; font-size: 13px; }
+}
+
+
+
+
+
+/* 手机端 chips 计数抬到 12px */
+@media (max-width: 767px) {
+  .pns-subchip em,
+  .pns-chips .pns-chip em { font-size: 12px !important; }
+}
+
+
+/* 双按钮必须同排（原站 CSS 的 width/nowrap 会把它挤到下一行被裁掉） */
+.pns-card .preview-controll-btn {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  gap: 8px !important;
+  width: 100% !important;
+}
+.pns-card .preview-controll-btn .btn,
+.pns-card .preview-controll-btn .btn-ash,
+.pns-card .preview-controll-btn .btn-secondary-sm {
+  display: inline-flex !important;
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  width: auto !important;
+  max-width: none !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}

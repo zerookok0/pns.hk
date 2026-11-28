@@ -145,7 +145,7 @@
       }
     }
     const subEl = document.getElementById('pns-cat-sub');
-    if (subEl) subEl.textContent = `原站分類 ${code} · 原站同價`;
+    if (subEl) subEl.textContent = `同類貨品`;
     paint();
   })();
 })();

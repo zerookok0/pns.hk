@@ -1,4 +1,4 @@
-/* 全部分类页：按原站一级类目分组，每组列出二级分类 + 二级热门货品 */
+/* 全部分类页：按參考站一级类目分组，每组列出二级分类 + 二级热门货品 */
 (function () {
   const PNS = window.PNS;
   const root = document.getElementById('pns-catalog-root');

@@ -43,7 +43,7 @@
     ['嬰', 'baby'], ['幼兒', 'baby'], ['奶粉', 'milk'], ['尿片', 'baby'],
   ];
   const ART_CYCLE = ['veg', 'fruit', 'meat', 'fish', 'drink', 'rice', 'snack', 'meal', 'care', 'home', 'pet', 'baby'];
-  /* 快速链接行用的 emoji 图标（原站是 svg 图标，这里等价占位） */
+  /* 快速链接行用的 emoji 图标（參考站是 svg 图标，这里等价占位） */
   const QUICK_EMOJI = (name) => {
     const n = name || '';
     const map = [

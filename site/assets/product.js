@@ -121,7 +121,7 @@
     <ul style="font-size:13.5px;color:#4a5262;line-height:2;margin:14px 0 0;padding-left:20px">
       <li>品牌：${PNS.esc(p.brand)}　規格：${PNS.esc(p.size)}</li>
       <li>類目：${PNS.esc(p.catName)}　貨品編號：${p.sku}</li>
-      <li>售價 ${PNS.money(p.price)}（與原站同價）</li>
+      <li>售價 ${PNS.money(p.price)}</li>
       <li>當日達：下午 4 點前落單，即日送到（全單免運費）</li>
       <li>生鮮貨品不滿意可即日退款（需保留包裝）</li>
     </ul>
