@@ -91,8 +91,33 @@
       if (res.ok) shell = await res.text();
     } catch (e) {}
     if (shell) {
-      host.innerHTML = shell;
+      const menu = cats
+        .map(
+          (c) =>
+            '<a href="/c/' + c.code + '"><span>' + PNS.esc(c.name) + '</span><em>' + (c.siteCount || '') + '</em></a>'
+        )
+        .join('');
+      host.innerHTML =
+        shell +
+        `
+<div class="pns-mobile-header">
+  <button id="pns-mburger" aria-label="選單">☰</button>
+  <a class="pns-mlogo" href="/"><img src="/assets/src/logo-pns-desktop.png" alt="PARKnSHOP 百佳"></a>
+  <a class="pns-muser" href="${user ? '/account' : '/login'}" aria-label="會員">👤</a>
+  <a class="pns-mcart" href="/cart" aria-label="購物車">🛒<b data-pns-cart-count>${cartCount}</b></a>
+</div>
+<div class="pns-msearch">
+  <input id="pns-ms-input" type="search" placeholder="搜尋貨品、品牌，例如：維他奶、雞蛋" aria-label="搜尋貨品">
+  <button id="pns-ms-btn" aria-label="搜尋">搜尋</button>
+</div>
+<div class="pns-mmenu" id="pns-mmenu">
+  <div class="pns-mmenu-head">貨品分類<button id="pns-mmenu-close" aria-label="關閉">✕</button></div>
+  ${menu}
+  <a href="/promotions">精選優惠</a>
+  <a href="/stores">門市一覽</a>
+</div>`;
       bindSrcHeader(cats, active, user, cartCount);
+      bindMobileHeader();
       PNS.syncCartBadge();
       return;
     }
@@ -264,7 +289,17 @@
 
     /* 汉堡：直接进全部分类（原站是整屏菜单，这里先保证可用） */
     const burger = q('#pns-burger');
-    if (burger) burger.addEventListener('click', (e) => { e.preventDefault(); location.href = '/catalog'; });
+    if (burger) {
+      burger.addEventListener('click', (e) => {
+        e.preventDefault();
+        const open = document.body.classList.toggle('pns-menu-open');
+        burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    }
+    /* 点菜单里的分类后自动收起 */
+    document.querySelectorAll('.pns-navigation-bar-container a').forEach((a) =>
+      a.addEventListener('click', () => document.body.classList.remove('pns-menu-open'))
+    );
 
     /* 当前分类高亮 */
     if (active) {
@@ -276,6 +311,33 @@
 
     /* 进站促销弹窗仍要跑（原本挂在 bindChrome 里） */
     bindPromo();
+  }
+
+  /* ---------------- 手机头部交互 ---------------- */
+  function bindMobileHeader() {
+    const input = document.getElementById('pns-ms-input');
+    const go = () => {
+      const v = (input && input.value || '').trim();
+      location.href = '/search' + (v ? '?q=' + encodeURIComponent(v) : '');
+    };
+    if (input)
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          go();
+        }
+      });
+    const btn = document.getElementById('pns-ms-btn');
+    if (btn) btn.addEventListener('click', (e) => { e.preventDefault(); go(); });
+
+    const menu = document.getElementById('pns-mmenu');
+    const open = () => menu && menu.classList.add('on');
+    const close = () => menu && menu.classList.remove('on');
+    const burger = document.getElementById('pns-mburger');
+    if (burger) burger.addEventListener('click', (e) => { e.preventDefault(); open(); });
+    const closeBtn = document.getElementById('pns-mmenu-close');
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    if (menu) menu.addEventListener('click', (e) => { if (e.target === menu) close(); });
   }
 
   /* ---------------- 交互绑定 ---------------- */

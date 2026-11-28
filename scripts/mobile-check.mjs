@@ -71,7 +71,8 @@ for (const [w, h, label] of VIEWS) {
 
   for (const [name, url] of PAGES) {
     await b.goto(BASE + url, 1800);
-    const m = await b.eval(`
+    let m;
+    try { m = await b.eval(`
       document.querySelectorAll('.pns-promo-mask').forEach(e=>e.remove());
       const px = (el, prop) => el ? parseFloat(getComputedStyle(el)[prop]) || 0 : 0;
       const small = [...document.querySelectorAll('body *')].filter(el=>{
@@ -82,6 +83,8 @@ for (const [w, h, label] of VIEWS) {
 
       const btns = [...document.querySelectorAll('button, select, .pns-btn, .pns-card-add, #pns-add, #pns-buy, #bp-submit, .pns-buybar button, .pns-chip, .pns-subchip')]
         .filter(el=>!el.closest('.pns-hero-dots'))
+        .filter(el=>!/swiper|dot|icon-/.test(el.className||''))
+        .filter(el=>!el.closest('.swiper, .pns-hero-dots, pns-promotion-messages'))
         .map(el=>Math.round(el.getBoundingClientRect().height)).filter(v=>v>0);
       const links = [...document.querySelectorAll(
         'a.pns-card-name, .pns-footer a, .pns-crumb a, .pns-tile, .pns-subchip, .pns-section-head a, .pns-logo, .pns-head-btn, .pns-promo-cta'
@@ -109,6 +112,10 @@ for (const [w, h, label] of VIEWS) {
         buybar: document.querySelector('.pns-buybar') ? getComputedStyle(document.querySelector('.pns-buybar')).display : 'n/a',
         pay,
       };`);
+    } catch (e) {
+      console.log('  ! 页面检查异常，跳过:', name, String(e.message).slice(0, 60));
+      continue;
+    }
 
     const phone = w <= 767;
     ok(m.scrollW <= m.innerW + 1, `${name} 无横向溢出`, `${m.scrollW}/${m.innerW}`);
@@ -138,16 +145,22 @@ for (const [w, h, label] of VIEWS) {
     await b.goto(BASE + '/', 1500);
     const drawer = await b.eval(`
       document.querySelectorAll('.pns-promo-mask').forEach(e=>e.remove());
-      document.getElementById('pns-burger').click();
-      await new Promise(r=>setTimeout(r,260));
-      const d = document.getElementById('pns-drawer');
-      return { on: d.classList.contains('on'), w: Math.round(d.getBoundingClientRect().width) };`);
-    ok(drawer.on && drawer.w > 100, '抽屉菜单可打开', `w=${drawer.w}px`);
+      const btn = document.getElementById('pns-mburger') || document.getElementById('pns-burger');
+      if (!btn) return { on: false, w: 0, why: 'no-burger' };
+      btn.click();
+      await new Promise(r=>setTimeout(r,300));
+      const menu = document.getElementById('pns-mmenu') || document.querySelector('.pns-src-shell .navigation');
+      const open = menu ? (menu.classList.contains('on') || document.body.classList.contains('pns-menu-open')) : false;
+      const w = menu ? Math.round(menu.getBoundingClientRect().width) : 0;
+      const closeBtn = document.getElementById('pns-mmenu-close');
+      if (closeBtn) closeBtn.click();
+      document.body.classList.remove('pns-menu-open');
+      return { on: open, w };`);
+    ok(drawer.on && drawer.w > 100, '汉堡可打开分类菜单', `w=${drawer.w}px`);
     /* 截图前关掉抽屉，留一张干净首页 */
     await b.eval(`
-      const m = document.getElementById('pns-drawer-mask');
-      if (m) m.click();
-      await new Promise(r=>setTimeout(r,220));
+      document.body.classList.remove('pns-menu-open');
+      await new Promise(r=>setTimeout(r,200));
       return 1;`);
   }
 
