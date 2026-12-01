@@ -43,8 +43,10 @@
    "gift": {
     "desc": "送桂格袋裝燕麥片",
     "long": "常溫維他奶/維他奶類(維他奶鈣思寳系列除外）買滿$50, 送桂格袋裝燕麥片800克(任擇一款)。 優惠以每張發票計算，送完即止。 (換購貨品除外)",
-    "end": "2026-12-03T15:59:00+0000",
-    "title": "Customized Promotion Message"
+    "end": "2026-12-30",
+    "title": "Customized Promotion Message",
+    "threshold": 50,
+    "short": "滿 $50 送桂格袋裝燕麥片"
    },
    "rate": 0.6,
    "label": "6折"
@@ -111,8 +113,10 @@
    "gift": {
     "desc": "送滿漢大餐",
     "long": "朝日啤酒買滿$80, 送2 件滿漢大餐大碗麵187-204G(隨機2個)。 優惠以每張發票計算，數量有限，送完即止。 (贈品/換購貨品/單罐裝除外)",
-    "end": "2026-12-03T15:59:00+0000",
-    "title": "Customized Promotion Message"
+    "end": "2026-12-30",
+    "title": "Customized Promotion Message",
+    "threshold": 80,
+    "short": "滿 $80 送滿漢大餐"
    },
    "rate": 0.6,
    "label": "6折"

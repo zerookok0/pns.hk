@@ -154,6 +154,21 @@
     toastTimer = setTimeout(() => el.classList.remove('on'), 2200);
   };
 
+  /* ---------------- 图片守护（源站原图挂起时回退本地） ---------------- */
+  PNS.fixImages = () => {
+    document.querySelectorAll('img[data-local]').forEach((img) => {
+      if (img.dataset.fixed) return;
+      const swap = () => {
+        img.dataset.fixed = '1';
+        if (img.getAttribute('src') !== img.dataset.local) img.src = img.dataset.local;
+      };
+      img.addEventListener('error', swap);
+      setTimeout(() => {
+        if (!img.complete || img.naturalWidth === 0) swap();
+      }, 1200);
+    });
+  };
+
   /* ---------------- 星级 ---------------- */
   const STAR =
     '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.2-5.9 3.2 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>';
@@ -187,8 +202,8 @@
     const sold = Number(p.stock || 0) <= 0;
     return `<article class="pns-card" data-id="${p.id}">
   <a class="preview-image pns-card-media" href="${href}" title="${esc(p.name)}" aria-label="${esc(p.name)}">
-    <img src="${p.imageSrc || p.image}" alt="${esc(p.name)}" loading="lazy" width="300" height="300"
-         onerror="this.onerror=null;this.src='${p.image}'">
+    <img src="${p.imageSrc || p.image}" alt="${esc(p.name)}" loading="eager" width="300" height="300"
+         data-local="${p.image}" onerror="this.onerror=null;this.src='${p.image}'">
     ${badgeHtml(p)}
   </a>
   <div class="preview-product-info">
@@ -197,6 +212,7 @@
       <span class="preview-size">${esc(p.size || '')}</span>
       <span class="preview-rate">${Number(p.rating).toFixed(1)}★（${p.reviews}）</span>
     </div>
+    ${p.gift && (p.gift.short || p.gift.desc) ? `<div class="preview-gift-tip">🎁 ${p.gift.short || p.gift.desc}</div>` : ''}
     <div class="preview-price">
       <pns-product-price>
         <div class="currentPrice">${PNS.money(p.price)}</div>
@@ -259,6 +275,7 @@
     (list || []).forEach((p) => (map[String(p.id)] = p));
     return map;
   };
+  if (PNS.fixImages) setTimeout(PNS.fixImages, 80);
 
   /* ---------------- URL 工具 ---------------- */
   PNS.qs = (k) => new URLSearchParams(location.search).get(k) || '';

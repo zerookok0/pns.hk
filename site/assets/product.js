@@ -79,9 +79,9 @@
       </div>
       ${
         p.gift
-          ? `<div class="pns-gift-bar"><span class="tag">滿贈</span><span class="txt">${PNS.esc(
-              p.gift.long || p.gift.desc
-            )}</span>${p.gift.end ? `<span class="end">至 ${PNS.esc(String(p.gift.end).slice(0, 10))}</span>` : ''}</div>`
+          ? `<div class="pns-gift-bar"><span class="tag">滿贈</span><span class="txt"><b>${PNS.esc(
+              p.gift.short || p.gift.desc
+            )}</b>　${PNS.esc(p.gift.long || '')}</span>${p.gift.end ? `<span class="end">至 ${PNS.esc(String(p.gift.end).slice(0, 10))}</span>` : ''}</div>`
           : ''
       }
     </div>
@@ -196,6 +196,7 @@
 </section>`;
 
     PNS.byId([p].concat(siblings));
+    if (PNS.fixImages) PNS.fixImages();
 
     /* 评价：用全站评价库（data/reviews.json）填充，星级分布按真实评分推导 */
     PNS.loadJSON('/data/reviews.json').then((rv) => {
