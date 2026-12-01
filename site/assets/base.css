@@ -1504,3 +1504,13 @@ body {
 @media (max-width: 767px) {
   .pns-hero-terms { font-size: 12px; padding: 8px 10px; }
 }
+
+
+/* 引流卡上的真实销量 / 评价（源站数据同步） */
+.pns-card .preview-social {
+  margin: 2px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #7a7a7a;
+}
+.pns-promo7 .pns-card .preview-social { color: #b4551a; }

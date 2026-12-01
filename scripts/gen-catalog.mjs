@@ -173,6 +173,29 @@ if (USE_REAL) {
 }
 
 /* ---- 首页 7 折引流商品（指定 8 款，独立于常规目录） ---- */
+const REAL_META = (() => {
+  const m = new Map();
+  try {
+    const r = JSON.parse(fs.readFileSync(path.join(ROOT, 'raw', 'pns', 'real-products.json'), 'utf8'));
+    for (const p of r.products || []) {
+      if (p.image) m.set(String(p.id), { image: p.image, sold: Number(p.sold) || 0, rev: Number(p.reviews) || 0 });
+    }
+  } catch (e) {}
+  /* 搜索页补抓的真实销量 / 评价（覆盖缺失项） */
+  try {
+    const s = JSON.parse(fs.readFileSync(path.join(ROOT, 'raw', 'pns', 'sold-fill.json'), 'utf8'));
+    for (const [id, v] of Object.entries(s)) {
+      const cur = m.get(String(id)) || {};
+      m.set(String(id), {
+        image: cur.image || '',
+        sold: Number(v.sold) || cur.sold || 0,
+        rev: Number(v.rev) || cur.rev || 0,
+      });
+    }
+  } catch (e) {}
+  return m;
+})();
+
 const PROMO7_FILE = path.join(ROOT, 'data', 'promo7.json');
 let promo7 = null;
 let promoRate = 0.7;
@@ -210,18 +233,18 @@ if (fs.existsSync(PROMO7_FILE)) {
       listText: money(listCents),
       priceText: money(promoPrice),
       rating: Number(it.rating) || 4.5,
-      reviews: Number(it.reviews) || 0,
+      reviews: Number(it.reviews) || (REAL_META.get(String(it.id)) || {}).rev || 0,
       stock: Number(it.stock) || 60,
       badges: ['hot'],
       promo: { total: 200, left: 60 },
       desc: descOf(it.name),
       image: '/img/' + it.id + '.jpg',
-      imageSrc: it.imageSrc || '',
+      imageSrc: it.imageSrc || (REAL_META.get(String(it.id)) || {}).image || '',
       gift: it.gift || null,
       query: it.name,
       hot: true,
       isNew: false,
-      sold: Number(it.sold) || 0,
+      sold: Number(it.sold) || (REAL_META.get(String(it.id)) || {}).sold || 0,
       origin: '',
       srcCode: it.code,
       promo7: true,
@@ -245,6 +268,37 @@ if (fs.existsSync(PROMO7_FILE)) {
     promo7.push(rec);
   }
   console.log('[gen] 引流商品', promo7.length, '款（' + promoLabel + '）');
+}
+
+/* ---- 引流专区追加：热销榜商品（评价 / 销量 / 图片 全部用源站数据） ---- */
+const HOT_PROMO_FILE = path.join(ROOT, 'data', 'promo-hot.json');
+
+
+let hotAdded = 0;
+if (promo7 && fs.existsSync(HOT_PROMO_FILE)) {
+  const hp = JSON.parse(fs.readFileSync(HOT_PROMO_FILE, 'utf8'));
+  const rate = Number(hp.rate) || promoRate || 0.6;
+  const label = hp.label || promoLabel || '6折';
+  const inPromo = new Set(promo7.map((p) => String(p.id)));
+  for (const id of hp.ids || []) {
+    const sid = String(id);
+    if (inPromo.has(sid)) continue;
+    const p = products.find((x) => String(x.id) === sid);
+    if (!p || !p.list) continue;
+    p.promo7 = true;
+    p.promoRate = rate;
+    p.promoLabel = label;
+    p.price = Math.round(p.list * rate);
+    p.priceText = money(p.price);
+    p.imageSrc = p.imageSrc || (REAL_META.get(sid) || {}).image || '';
+    p.badges = ['hot'];
+    p.promo = p.promo || { total: 300, left: 120 };
+    p.gift = null;
+    promo7.push(p);
+    inPromo.add(sid);
+    hotAdded++;
+  }
+  console.log('[gen] 热销榜并入引流专区', hotAdded, '款（共', promo7.length, '款 · ' + label + '）');
 }
 
 if (!USE_REAL) {

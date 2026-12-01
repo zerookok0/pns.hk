@@ -36,6 +36,14 @@
     return s;
   };
 
+  /* 销量显示：按源站口径缩写 260K / 1.3M */
+  PNS.soldText = (n) => {
+    const v = Number(n) || 0;
+    if (v >= 1000000) return (v / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
+    if (v >= 1000) return Math.round(v / 1000) + 'K';
+    return String(v);
+  };
+
   PNS.half = (listCents) => Math.round((Number(listCents) || 0) / 2);
   PNS.toCents = (hkd) => Math.round((Number(hkd) || 0) * 100);
 
@@ -229,6 +237,13 @@
         ? `<div class="preview-gift-tip">🎁 ${p.gift.short || p.gift.desc}${
             p.gift.end ? `　<span class="end">至 ${PNS.dateCN(p.gift.end)}</span>` : ''
           }</div>`
+        : ''
+    }
+    ${
+      p.promo7
+        ? `<div class="preview-social">${p.sold ? '已售 ' + PNS.soldText(p.sold) : ''}${
+            p.sold && p.reviews ? ' · ' : ''
+          }${p.reviews ? '★' + Number(p.rating).toFixed(1) + '（' + p.reviews + ' 評價）' : ''}</div>`
         : ''
     }
     <div class="preview-price">

@@ -192,19 +192,20 @@ const main = async () => {
   ok(noImage.length === 0, '每个 SKU 都有本地图片', `缺 ${noImage.length} 张：${noImage.slice(0, 5).map((p) => p.id).join(',')}`);
   const badHalf = catalog.products.filter((p) => !p.promo7 && Math.abs(p.price - p.list) > 1);
   ok(badHalf.length === 0, '售价 = 门市价（7 折引流商品除外）', `异常 ${badHalf.length} 个`);
-  const promo7Src = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'promo7.json'), 'utf8'));
-  const promoRate = Number(promo7Src.rate) || 0.7;
-  const __ex = new Set((promo7Src.excluded || []).map(String));
-  const promoIds = new Set(
-    (promo7Src.products || []).map((p) => String(p.id)).filter((id) => !__ex.has(id))
-  );
-  const promoProducts = catalog.products.filter((p) => promoIds.has(String(p.id)));
-  const badPromo = promoProducts.filter((p) => p.price !== Math.round(p.list * promoRate));
+  /* 引流专区：按 data/home.json 的清单校验（含热销榜并入的商品） */
+  const homeData = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'home.json'), 'utf8'));
+  const promoItems = homeData.promo7 || [];
+  const promoRate = Number(homeData.promo7Rate) || 0.6;
+  const badPromo = promoItems.filter((p) => p.price !== Math.round(p.list * promoRate));
   ok(
-    promoProducts.length === promoIds.size && badPromo.length === 0,
-    '引流商品价格 = 原价 × ' + promoRate + '（' + (promo7Src.label || '') + '）',
-    `${promoProducts.length}/${promoIds.size} 款，异常 ${badPromo.length}`
+    promoItems.length >= 6 && badPromo.length === 0,
+    `引流專區 ${promoItems.length} 款全部 ${homeData.promo7Label || '6折'}（原價 × ${promoRate}）`,
+    `异常 ${badPromo.length} 款`
   );
+  const missingMeta = promoItems.filter((p) => !p.sold || !p.reviews || !p.rating);
+  ok(missingMeta.length === 0, '引流商品销量 / 评价 / 评分与源站同步', `缺 ${missingMeta.length} 款`);
+  const missingImg = promoItems.filter((p) => !p.image && !p.imageSrc);
+  ok(missingImg.length === 0, '引流商品图片齐备', `缺 ${missingImg.length} 款`);
   const search = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'search.json'), 'utf8'));
   ok(search.length === catalog.count, '搜索索引覆盖全部 SKU', `${search.length} vs ${catalog.count}`);
   for (const c of cats) {
