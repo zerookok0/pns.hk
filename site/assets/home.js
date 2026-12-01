@@ -95,6 +95,19 @@
   </div>
 </section>
 
+${(data.promo7 || []).length
+      ? `<section class="pns-section pns-promo7">
+  <div class="pns-section-head">
+    <h2>限時 7 折專區</h2>
+    <span class="sub">精選 ${data.promo7.length} 款 · 全單免運 · 當日送達</span>
+    <a class="more" href="/promotions">睇全部 ${PNS.layout.icon('chevron')}</a>
+  </div>
+  <div class="pns-grid pns-promo7-grid">
+    ${data.promo7.map((p) => PNS.card(p)).join('')}
+  </div>
+</section>`
+      : ''}
+
 <div class="pns-services">
   ${services
     .map(

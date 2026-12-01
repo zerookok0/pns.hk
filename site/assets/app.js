@@ -172,7 +172,7 @@
     low: '低庫存',
   };
   const badgeHtml = (p) => {
-    const out = ['<span class="pns-badge off">優惠</span>'];
+    const out = [p.promo7 ? '<span class="pns-badge off">7折</span>' : '<span class="pns-badge off">優惠</span>'];
     if (p.badges && p.badges.includes('hot')) out.push('<span class="pns-badge hot">熱賣</span>');
     if (p.badges && p.badges.includes('low')) out.push('<span class="pns-badge low">低庫存</span>');
     return `<div class="pns-card-badges">${out.join('')}</div>`;
