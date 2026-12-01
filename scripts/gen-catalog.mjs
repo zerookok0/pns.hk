@@ -183,9 +183,12 @@ if (fs.existsSync(PROMO7_FILE)) {
   promoRate = Number(raw.rate) || 0.7;
   promoLabel = raw.label || Math.round(promoRate * 10) + '折';
   promo7 = [];
+  const __excluded = new Set((raw.excluded || []).map(String));
+  if (__excluded.size) console.log('[gen] 引流排除', __excluded.size, '款：', [...__excluded].join(', '));
   const __rate = Number(raw.rate) || 0.7;
   const __label = raw.label || Math.round(__rate * 10) + '折';
   for (const it of raw.products || []) {
+    if (__excluded.has(String(it.id))) continue;
     const listCents = Math.round((Number(it.listReal) || 0) * 100);
     if (!listCents) continue;
     const promoPrice = Math.round(listCents * __rate); // 折扣率由 data/promo7.json 的 rate 决定

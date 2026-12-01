@@ -194,7 +194,10 @@ const main = async () => {
   ok(badHalf.length === 0, '售价 = 门市价（7 折引流商品除外）', `异常 ${badHalf.length} 个`);
   const promo7Src = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'promo7.json'), 'utf8'));
   const promoRate = Number(promo7Src.rate) || 0.7;
-  const promoIds = new Set((promo7Src.products || []).map((p) => String(p.id)));
+  const __ex = new Set((promo7Src.excluded || []).map(String));
+  const promoIds = new Set(
+    (promo7Src.products || []).map((p) => String(p.id)).filter((id) => !__ex.has(id))
+  );
   const promoProducts = catalog.products.filter((p) => promoIds.has(String(p.id)));
   const badPromo = promoProducts.filter((p) => p.price !== Math.round(p.list * promoRate));
   ok(
