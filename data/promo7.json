@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-01T02:03:20.753Z",
+ "generatedAt": "2026-12-01T05:40:17.975Z",
  "count": 8,
  "products": [
   {
@@ -18,6 +18,8 @@
    "catName": "罐頭、醃製食品、乾貨",
    "l1Name": "食品及飲品",
    "image": "https://medias.pns.hk/publishing/PNSHK-113998-front-prod.jpg",
+   "imageSrc": "https://medias.pns.hk/publishing/113998-LU7uQfT3-zoom.jpg?version=1795687169",
+   "gift": null,
    "rate": 0.6,
    "label": "6折"
   },
@@ -37,6 +39,13 @@
    "catName": "飲品、即沖飲品",
    "l1Name": "食品及飲品",
    "image": "https://medias.pns.hk/publishing/PNSHK-154127-front-prod.jpg",
+   "imageSrc": "https://medias.pns.hk/publishing/PNSHK-154127-front-zoom.jpg?version=1747139787",
+   "gift": {
+    "desc": "送桂格袋裝燕麥片",
+    "long": "常溫維他奶/維他奶類(維他奶鈣思寳系列除外）買滿$50, 送桂格袋裝燕麥片800克(任擇一款)。 優惠以每張發票計算，送完即止。 (換購貨品除外)",
+    "end": "2026-12-03T15:59:00+0000",
+    "title": "Customized Promotion Message"
+   },
    "rate": 0.6,
    "label": "6折"
   },
@@ -56,6 +65,8 @@
    "catName": "飲品、即沖飲品",
    "l1Name": "食品及飲品",
    "image": "https://medias.pns.hk/publishing/PNSHK-162147-front-prod.jpg",
+   "imageSrc": "https://medias.pns.hk/publishing/PNSHK-162147-front-zoom.jpg?version=1787901927",
+   "gift": null,
    "rate": 0.6,
    "label": "6折"
   },
@@ -75,6 +86,8 @@
    "catName": "口腔護理",
    "l1Name": "個人護理、健康",
    "image": "https://medias.pns.hk/publishing/PNSHK-349187-front-prod.jpg",
+   "imageSrc": "https://medias.pns.hk/publishing/349187-h2JHTLui-zoom.jpg?version=1795747455",
+   "gift": null,
    "rate": 0.6,
    "label": "6折"
   },
@@ -94,6 +107,13 @@
    "catName": "飲品、即沖飲品",
    "l1Name": "食品及飲品",
    "image": "https://medias.pns.hk/publishing/PNSHK-381651-front-prod.jpg",
+   "imageSrc": "https://medias.pns.hk/publishing/381651-mitKAC4r-zoom.jpg?version=1795687143",
+   "gift": {
+    "desc": "送滿漢大餐",
+    "long": "朝日啤酒買滿$80, 送2 件滿漢大餐大碗麵187-204G(隨機2個)。 優惠以每張發票計算，數量有限，送完即止。 (贈品/換購貨品/單罐裝除外)",
+    "end": "2026-12-03T15:59:00+0000",
+    "title": "Customized Promotion Message"
+   },
    "rate": 0.6,
    "label": "6折"
   },
@@ -113,6 +133,8 @@
    "catName": "飲品、即沖飲品",
    "l1Name": "食品及飲品",
    "image": "https://medias.pns.hk/publishing/PNSHK-391461-front-prod.jpg",
+   "imageSrc": "https://medias.pns.hk/publishing/PNSHK-391461-front-zoom.jpg?version=1732847667",
+   "gift": null,
    "rate": 0.6,
    "label": "6折"
   },
@@ -132,6 +154,8 @@
    "catName": "飲品、即沖飲品",
    "l1Name": "食品及飲品",
    "image": "https://medias.pns.hk/publishing/PNSHK-434810-front-prod.jpg",
+   "imageSrc": "https://medias.pns.hk/publishing/PNSHK-434810-front-zoom.jpg?version=1732922819",
+   "gift": null,
    "rate": 0.6,
    "label": "6折"
   },
@@ -151,6 +175,8 @@
    "catName": "早餐、果醬",
    "l1Name": "食品及飲品",
    "image": "https://medias.pns.hk/publishing/PNSHK-463118-front-prod.jpg",
+   "imageSrc": "https://medias.pns.hk/publishing/PNSHK-463118-front-zoom.jpg?version=1732928241",
+   "gift": null,
    "rate": 0.6,
    "label": "6折"
   }

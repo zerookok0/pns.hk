@@ -213,6 +213,8 @@ if (fs.existsSync(PROMO7_FILE)) {
       promo: { total: 200, left: 60 },
       desc: descOf(it.name),
       image: '/img/' + it.id + '.jpg',
+      imageSrc: it.imageSrc || '',
+      gift: it.gift || null,
       query: it.name,
       hot: true,
       isNew: false,

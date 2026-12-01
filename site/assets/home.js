@@ -234,9 +234,18 @@ ${rails
     play();
   }
 
-  PNS.loadJSON('/data/home.json').then((d) => {
+  Promise.all([PNS.loadJSON('/data/home.json'), PNS.loadJSON('/data/promo7.json')]).then(([d, src]) => {
     if (d) {
       window.PNS_PROMO_LABEL = d.promo7Label || '6折';
+      /* 引流商品：以 data/promo7.json 为准，补上源站原图 URL 与满赠文案 */
+      const byId = new Map(((src && src.products) || []).map((x) => [String(x.id), x]));
+      d.promo7 = (d.promo7 || []).map((p) => {
+        const s = byId.get(String(p.id)) || {};
+        return Object.assign({}, p, {
+          imageSrc: s.imageSrc || p.imageSrc || '',
+          gift: s.gift || p.gift || null,
+        });
+      });
       render(d);
       PNS.byId(d.rails.flatMap((r) => r.items || []));
     }

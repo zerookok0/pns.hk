@@ -68,6 +68,24 @@ for (const f of fs.readdirSync(DIR).filter((x) => x.endsWith('.html'))) {
   const lv1name = one(h, /"level":1,"name":"([^"]{2,20})"/);
   const lv2code = one(h, /"code":"(0[4-8]\d{6})","level":2/) || one(h, /"level":2[\s\S]{0,80}?"code":"(\d{8})"/);
 
+  /* 源站原图（最高清 zoom 版）—— 保留原始 URL，不做任何替换 */
+  const imageSrc =
+    (h.match(new RegExp('"zoom":\\{[^}]*"url":"(https://medias\\.pns\\.hk/publishing/[^"]*' + id + '[^"]*)"')) || [])[1] ||
+    (h.match(new RegExp('(https://medias\\.pns\\.hk/publishing/[^"]*' + id + '[^"]*-prod\\.jpg[^"]*)')) || [])[1] ||
+    img;
+
+  /* 源站满赠 / 促销文案（原话照搬） */
+  let gift = null;
+  const tp = h.indexOf('"topPromotion"');
+  if (tp > 0) {
+    const seg = h.slice(tp, tp + 1200);
+    const gDesc = (seg.match(/"description":"([^"]*)"/) || [])[1] || '';
+    const gLong = (seg.match(/"longDescription":"([^"]*)"/) || [])[1] || '';
+    const gEnd = (seg.match(/"endDate":"([^"]*)"/) || [])[1] || '';
+    const gTitle = (seg.match(/"title":"([^"]*)"/) || [])[1] || '';
+    if ((gDesc && gDesc !== '.') || gLong) gift = { desc: gDesc, long: gLong, end: gEnd, title: gTitle };
+  }
+
   const p = {
     code: 'BP_' + id,
     id,
@@ -84,6 +102,8 @@ for (const f of fs.readdirSync(DIR).filter((x) => x.endsWith('.html'))) {
     catName: lv2name,
     l1Name: lv1name,
     image: img.split('?')[0],
+    imageSrc,
+    gift,
   };
   if (!p.name || !p.priceReal) {
     console.log('解析不完整', id, JSON.stringify({ name: p.name, price: p.priceReal }));
@@ -92,7 +112,17 @@ for (const f of fs.readdirSync(DIR).filter((x) => x.endsWith('.html'))) {
   products.push(p);
 }
 
-fs.writeFileSync(OUT, JSON.stringify({ generatedAt: new Date().toISOString(), count: products.length, products }, null, 1));
+let keepRate = 0.7;
+let keepLabel = '7折';
+try {
+  const prev = JSON.parse(fs.readFileSync(OUT, 'utf8'));
+  if (prev && prev.rate) keepRate = Number(prev.rate);
+  if (prev && prev.label) keepLabel = String(prev.label);
+} catch (e) {}
+fs.writeFileSync(
+  OUT,
+  JSON.stringify({ generatedAt: new Date().toISOString(), rate: keepRate, label: keepLabel, count: products.length, products }, null, 1)
+);
 console.log('[promo7] 解析', products.length, '个 →', OUT);
 for (const p of products) {
   console.log(

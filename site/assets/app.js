@@ -176,6 +176,7 @@
     const out = [p.promo7 ? `<span class="pns-badge off">${lbl}</span>` : '<span class="pns-badge off">優惠</span>'];
     if (p.badges && p.badges.includes('hot')) out.push('<span class="pns-badge hot">熱賣</span>');
     if (p.badges && p.badges.includes('low')) out.push('<span class="pns-badge low">低庫存</span>');
+    if (p.gift) out.push('<span class="pns-badge gift">滿贈</span>');
     return `<div class="pns-card-badges">${out.join('')}</div>`;
   };
 
@@ -186,7 +187,8 @@
     const sold = Number(p.stock || 0) <= 0;
     return `<article class="pns-card" data-id="${p.id}">
   <a class="preview-image pns-card-media" href="${href}" title="${esc(p.name)}" aria-label="${esc(p.name)}">
-    <img src="${p.image}" alt="${esc(p.name)}" loading="lazy" width="300" height="300">
+    <img src="${p.imageSrc || p.image}" alt="${esc(p.name)}" loading="lazy" width="300" height="300"
+         onerror="this.onerror=null;this.src='${p.image}'">
     ${badgeHtml(p)}
   </a>
   <div class="preview-product-info">

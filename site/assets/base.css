@@ -1431,3 +1431,19 @@ body {
 
 @media (max-width: 1023px) { .pns-promo7-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 767px) { .pns-promo7-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+
+/* 满赠角标与详情页满赠条（文案照搬源站） */
+.pns-badge.gift { background: #fff1e6; color: #d4581a; border: 1px solid #ffd0b0; }
+.pns-gift-bar {
+  display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap;
+  margin: 10px 0 4px; padding: 10px 12px;
+  background: #fff8f2; border: 1px solid #ffd9c2; border-radius: 6px;
+  font-size: 13px; line-height: 1.55; color: #8a4416;
+}
+.pns-gift-bar .tag {
+  flex: 0 0 auto; padding: 1px 7px; border-radius: 3px;
+  background: #f58626; color: #fff; font-size: 12px; font-weight: 700;
+}
+.pns-gift-bar .txt { flex: 1 1 240px; }
+.pns-gift-bar .end { flex: 0 0 auto; color: #b06a3a; font-size: 12px; }

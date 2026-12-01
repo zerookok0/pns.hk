@@ -37,9 +37,11 @@
 
 <div class="pns-pdp">
   <div class="pns-pdp-gallery">
-    <div class="pns-pdp-main"><img id="pns-pdp-img" src="${p.image}" alt="${PNS.esc(p.name)}" width="600" height="600"></div>
+    <div class="pns-pdp-main"><img id="pns-pdp-img" src="${p.imageSrc || p.image}" alt="${PNS.esc(
+      p.name
+    )}" width="600" height="600" onerror="this.onerror=null;this.src='${p.image}'" data-local="${p.image}"></div>
     <div class="pns-pdp-thumbs" id="pns-pdp-thumbs">
-      ${[p.image, p.image, p.image]
+      ${[p.imageSrc || p.image, p.imageSrc || p.image, p.imageSrc || p.image]
         .map(
           (src, i) =>
             `<button class="${i === 0 ? 'on' : ''}" data-src="${src}" aria-label="圖片 ${i + 1}"><img src="${src}" alt=""></button>`
@@ -75,6 +77,13 @@
         ${(p.badges || []).map((b) => `<span>${PNS.layout.icon('shield')}${badgeMap[b] || b}</span>`).join('')}
         <span>${PNS.layout.icon('clock')}當日達 · 落單即送</span>
       </div>
+      ${
+        p.gift
+          ? `<div class="pns-gift-bar"><span class="tag">滿贈</span><span class="txt">${PNS.esc(
+              p.gift.long || p.gift.desc
+            )}</span>${p.gift.end ? `<span class="end">至 ${PNS.esc(String(p.gift.end).slice(0, 10))}</span>` : ''}</div>`
+          : ''
+      }
     </div>
 
     <div class="pns-stock" style="margin-top:14px">
@@ -267,6 +276,18 @@
       return;
     }
     const list = (await PNS.loadJSON(`/data/cat/${cat}.json`)) || [];
+    /* 引流商品：补源站原图与满赠文案 */
+    try {
+      const src = await PNS.loadJSON('/data/promo7.json');
+      const hit = src && src.products ? src.products.find((x) => String(x.id) === String(id)) : null;
+      if (hit) {
+        const it = list.find((x) => String(x.id) === String(id));
+        if (it) {
+          it.imageSrc = hit.imageSrc || '';
+          it.gift = hit.gift || null;
+        }
+      }
+    } catch (e) {}
     const p = list.find((x) => String(x.id) === String(id));
     if (!p) {
       root.innerHTML = '<div class="pns-empty"><h2>此貨品已下架</h2><p><a class="pns-btn" href="/catalog">返回全部分類</a></p></div>';
