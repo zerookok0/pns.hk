@@ -93,6 +93,20 @@
   const c0 = cartPayload();
   window.dispatchEvent(new CustomEvent('bp:cart-ready', { detail: c0 }));
 
+  /* 兜底：connector 若已用骨架的 0 渲染了按钮文案，这里同步成真实金额（与 #bp-total 同一写法） */
+  const submitAmount = 'HK$' + (total / 100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const paintSubmit = () => {
+    const btn = document.getElementById('bp-submit');
+    if (!btn) return;
+    const txt = (btn.textContent || '').trim();
+    if (/HK\$\s?0(\.00)?\b/.test(txt)) {
+      btn.textContent = txt.replace(/HK\$\s?0(\.00)?/, () => submitAmount);
+    }
+  };
+  paintSubmit();
+  setTimeout(paintSubmit, 300);
+  setTimeout(paintSubmit, 1200);
+
   /* ---------- 3. 成功页 / 订单历史快照 ---------- */
   const itemsWithIds = items.map((it) => ({ id: it.id, name: it.name, qty: it.qty, price: it.price }));
   const snapshot = () => {

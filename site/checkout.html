@@ -35,6 +35,31 @@
       order_number: "", currency: "", total: 0, total_amount: "",
       items: [], locale: document.documentElement.lang || "zh-HK"
     };
+    /* 骨架階段就把真實金額算進去：connector 初始化時讀到的就是正確金額，
+       否則 connector 會用 0 渲染「確認付款 HK$0.00」，之後再改 #bp-total 也於事無補。 */
+    (function () {
+      try {
+        var items = [];
+        var m = document.cookie.match(/(?:^|; )pns_cart=([^;]*)/);
+        try { items = JSON.parse(decodeURIComponent((m && m[1]) || "[]")) || []; } catch (e) { items = []; }
+        if (!items.length) {
+          try { items = JSON.parse(localStorage.getItem("pns_cart") || "[]") || []; } catch (e) { items = []; }
+        }
+        if (!items.length) return;
+        var total = 0;
+        var list = items.map(function (it) {
+          var p = Number(it.p != null ? it.p : it.price) || 0;
+          var q = Number(it.q != null ? it.q : it.qty) || 0;
+          total += p * q;
+          return { name: it.n || it.name || "", qty: q || 1, price: p };
+        });
+        var c = window.__BP_CART__;
+        c.total = total;
+        c.total_amount = "HK$" + (total / 100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        c.currency = "HKD";
+        c.items = list;
+      } catch (e) {}
+    })();
   </script>
 
   <!-- ③ connector 資源（絕對路徑，且順序固定） -->

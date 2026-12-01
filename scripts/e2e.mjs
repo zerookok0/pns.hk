@@ -174,6 +174,14 @@ const main = async () => {
     };`);
   ok(co.cards === 3, '三個卡欄位存在', String(co.cards));
   ok(co.same, '#bp-total 與 __BP_CART__ 三處同源', JSON.stringify({ total: co.total, amount: co.amount }));
+
+  /* 结账按钮上的金额必须与应付总额一致（曾出现 connector 用骨架 0 渲染按钮导致 HK$0.00） */
+  const sb = await b.eval(`
+    const num = (x) => ((String(x).match(/[\\d,]+\\.\\d{2}/) || [''])[0]);
+    const t = document.getElementById('bp-total');
+    const btn = document.getElementById('bp-submit');
+    return { total: num(t && t.textContent), btn: num(btn && btn.textContent), btnText: (btn && btn.textContent || '').trim() };`);
+  ok(sb.total && sb.total === sb.btn, '結賬按鈕金額與應付總額一致', `${sb.btnText}（total ${sb.total}）`);
   ok(co.currency === 'HKD', '貨幣 HKD', co.currency);
   ok(/^PNS-\d{8}-/.test(co.order || ''), '單號格式正確', co.order);
   ok(co.locale === 'zh-HK', 'locale = zh-HK', co.locale);
