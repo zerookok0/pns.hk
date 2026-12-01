@@ -175,14 +175,20 @@ if (USE_REAL) {
 /* ---- 首页 7 折引流商品（指定 8 款，独立于常规目录） ---- */
 const PROMO7_FILE = path.join(ROOT, 'data', 'promo7.json');
 let promo7 = null;
+let promoRate = 0.7;
+let promoLabel = '7折';
 if (fs.existsSync(PROMO7_FILE)) {
   const raw = JSON.parse(fs.readFileSync(PROMO7_FILE, 'utf8'));
   const seen = new Set(products.map((p) => String(p.id)));
+  promoRate = Number(raw.rate) || 0.7;
+  promoLabel = raw.label || Math.round(promoRate * 10) + '折';
   promo7 = [];
+  const __rate = Number(raw.rate) || 0.7;
+  const __label = raw.label || Math.round(__rate * 10) + '折';
   for (const it of raw.products || []) {
     const listCents = Math.round((Number(it.listReal) || 0) * 100);
     if (!listCents) continue;
-    const promoPrice = Math.round(listCents * 0.7); // 7 折
+    const promoPrice = Math.round(listCents * __rate); // 折扣率由 data/promo7.json 的 rate 决定
     const l2 = L2BYCODE.get(it.cat) || L2[0];
     const l1 = L1BYCODE.get(l2.l1) || L1[0];
     const rec = {
@@ -214,17 +220,26 @@ if (fs.existsSync(PROMO7_FILE)) {
       origin: '',
       srcCode: it.code,
       promo7: true,
+      promoRate: Number(it.rate) || __rate,
+      promoLabel: it.label || __label,
     };
     if (!seen.has(rec.id)) {
       products.push(rec);
       seen.add(rec.id);
     } else {
       const idx2 = products.findIndex((x) => String(x.id) === rec.id);
-      if (idx2 >= 0) products[idx2] = Object.assign({}, products[idx2], { price: promoPrice, priceText: money(promoPrice), promo7: true });
+      if (idx2 >= 0)
+        products[idx2] = Object.assign({}, products[idx2], {
+          price: promoPrice,
+          priceText: money(promoPrice),
+          promo7: true,
+          promoRate: Number(it.rate) || __rate,
+          promoLabel: it.label || __label,
+        });
     }
     promo7.push(rec);
   }
-  console.log('[gen] 7 折引流商品', promo7.length, '款');
+  console.log('[gen] 引流商品', promo7.length, '款（' + promoLabel + '）');
 }
 
 if (!USE_REAL) {
@@ -320,6 +335,27 @@ const categories = L1.map((l1) => {
     subs,
   };
 });
+
+/* 引流商品：以 promo7 数组为唯一权威来源，覆盖 products 里的对应条目 */
+{
+  const rate = (promo7 && promo7[0] && promo7[0].promoRate) || promoRate || 0.7;
+  const label = (promo7 && promo7[0] && promo7[0].promoLabel) || promoLabel || Math.round(rate * 10) + '折';
+  const byId = new Map();
+  for (const p of promo7 || []) byId.set(String(p.id), p);
+  for (const p of products) {
+    const src = byId.get(String(p.id));
+    if (!src) continue;
+    p.promo7 = true;
+    p.promoRate = src.promoRate || rate;
+    p.promoLabel = src.promoLabel || label;
+    p.price = src.price;
+    p.priceText = src.priceText;
+    p.list = src.list;
+    p.listText = src.listText;
+    p.badges = src.badges || p.badges;
+  }
+  console.log('[gen] 引流商品元数据已对齐', byId.size, '款，折扣率', byId.size ? (byId.values().next().value.promoRate || rate) : rate);
+}
 
 write('catalog.json', {
   generatedAt: new Date().toISOString(),
@@ -436,6 +472,8 @@ const home = {
   hero,
   tiles,
   promo7: promo7 || [],
+  promo7Label: promoLabel,
+  promo7Rate: promoRate,
   /* 首页「焦點推介」：原站第二屏的可点击品牌图墙（banner 取自原站 dms.pns.hk） */
   focus: [
     { image: '/assets/src/brand-vitasoy.jpg', title: '維他奶', sub: '豆奶 · 檸檬茶 · 荳奶', href: '/c/04010000' },

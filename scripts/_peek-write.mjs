@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+const t = fs.readFileSync('scripts/gen-catalog.mjs', 'utf8');
+const key = "write('catalog.json'";
+console.log('write catalog 次数:', t.split(key).length - 1);
+const i = t.indexOf(key);
+console.log(t.slice(i, i + 420));
+console.log('\n--- 是否有 products.map 白名单 ---');
+console.log('products.map 次数:', t.split('products.map').length - 1);
+const j = t.indexOf('products.map');
+if (j > 0) console.log(t.slice(j - 200, j + 300));

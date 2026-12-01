@@ -96,9 +96,9 @@
 </section>
 
 ${(data.promo7 || []).length
-      ? `<section class="pns-section pns-promo7">
+      ? `<section class="pns-section pns-promo7" style="--promo-label: '${data.promo7Label || '7折'}'">
   <div class="pns-section-head">
-    <h2>限時 7 折專區</h2>
+    <h2>限時 ${data.promo7Label || '7 折'}專區</h2>
     <span class="sub">精選 ${data.promo7.length} 款 · 全單免運 · 當日送達</span>
     <a class="more" href="/promotions">睇全部 ${PNS.layout.icon('chevron')}</a>
   </div>
@@ -236,6 +236,7 @@ ${rails
 
   PNS.loadJSON('/data/home.json').then((d) => {
     if (d) {
+      window.PNS_PROMO_LABEL = d.promo7Label || '6折';
       render(d);
       PNS.byId(d.rails.flatMap((r) => r.items || []));
     }
