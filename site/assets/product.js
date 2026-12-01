@@ -15,7 +15,7 @@
   const starRow = (rating) => `${PNS.stars(rating)}<span>${Number(rating).toFixed(1)}</span>`;
 
   const paint = (p, siblings) => {
-    document.title = `${p.name}｜PNS 網購 5 折`;
+    document.title = `${p.name}｜PNS 網購`;
     const promoPct = p.promo ? Math.round(((p.promo.total - p.promo.left) / p.promo.total) * 100) : 0;
     const stockPct = Math.max(8, Math.min(100, Math.round((p.stock / 260) * 100)));
     const reviews = PNS.reviews(p, 6);

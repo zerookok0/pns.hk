@@ -118,7 +118,7 @@
       ctx.fillStyle = '#292d84';
       ctx.fillRect(0, 0, 110, 22);
       ctx.fillStyle = '#e2231a';
-      ctx.fillText('PNS HK 5折 超市', 3, 3);
+      ctx.fillText('PNS HK 網購', 3, 3);
       return c.toDataURL().slice(-64);
     } catch (e) {
       return '';

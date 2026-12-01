@@ -33,7 +33,7 @@ window.PNS_CONFIG = {
     alwaysFree: true,
   },
 
-  /* ---- 进站弹窗（不再提 5 折/半价） ---- */
+  /* ---- 进站弹窗 ---- */
   promoModal: {
     enabled: true,
     pages: ['home', 'category', 'search', 'product'],

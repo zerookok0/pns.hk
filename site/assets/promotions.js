@@ -11,7 +11,7 @@
     const list = all.slice(0, shown);
     root.innerHTML = `
 <div class="pns-toolbar" style="justify-content:center;gap:16px">
-  <span style="font-size:13.5px;font-weight:800;color:#e2231a">限時搶購 · 全站一律 5 折</span>
+  <span style="font-size:13.5px;font-weight:800;color:#e2231a">限時優惠 · 每日更新</span>
   <span style="font-size:12.5px;color:#7b8496">共 ${all.length} 款貨品參與</span>
 </div>
 <div class="pns-grid" style="margin-top:14px">${list.map((p) => PNS.card(p)).join('')}</div>
