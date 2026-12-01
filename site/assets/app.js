@@ -212,7 +212,13 @@
       <span class="preview-size">${esc(p.size || '')}</span>
       <span class="preview-rate">${Number(p.rating).toFixed(1)}★（${p.reviews}）</span>
     </div>
-    ${p.gift && (p.gift.short || p.gift.desc) ? `<div class="preview-gift-tip">🎁 ${p.gift.short || p.gift.desc}</div>` : ''}
+    ${
+      p.gift && (p.gift.short || p.gift.desc)
+        ? `<div class="preview-gift-tip">🎁 ${p.gift.short || p.gift.desc}${
+            p.gift.end ? `　<span class="end">至 ${String(p.gift.end).replace(/^(\d{4})-(\d{2})-(\d{2})$/, '$3/$2/$1')}</span>` : ''
+          }</div>`
+        : ''
+    }
     <div class="preview-price">
       <pns-product-price>
         <div class="currentPrice">${PNS.money(p.price)}</div>

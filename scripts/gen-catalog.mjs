@@ -412,45 +412,51 @@ const RAIL_FRESH = codesFor('04090000', '04150000', '04080000');
 const RAIL_HALF = codesFor('04070000', '04080000', '04010000');
 const RAIL_HOUSE = codesFor('05020000', '05050000', '05010000');
 
-/* 首页轮播：用原站真实 banner 图（pns.hk 首页 HB-* 素材），纯图轮播，图上文案原本就在图里 */
+/* 首页轮播：原站真实 banner（-trim 版本已裁掉底部烧录的旧条款条，日期改由 HTML 文案控制） */
 const hero = [
   {
-    image: '/assets/src/HB-Food-B1G1-20261203-C.png',
+    image: '/assets/src/HB-Food-B1G1-20261203-C-trim.png',
     href: '/promotions',
-    imageAlt: '買一送一 精選貨品',
+    imageAlt: '精選產品買一送一',
+    terms: '精選產品買一送一',
     theme: 'navy',
   },
   {
-    image: '/assets/src/HB-Food-Meat-20261203-C.png',
+    image: '/assets/src/HB-Food-Meat-20261203-C-trim.png',
     href: '/c/04150000',
-    imageAlt: '肉類及海鮮 優惠',
+    imageAlt: '肉類精選優惠',
+    terms: '1) Jackson\'s Grill 香腸 $90／2包　2) Kingsland Ｍ４＋澳洲黑安格斯板腱片／Ｍ４＋澳洲安格斯肩胛片 $78／2包',
     theme: 'red',
   },
   {
-    image: '/assets/src/HB-Food-Vitasoy50-20261203-C.png',
+    image: '/assets/src/HB-Food-Vitasoy50-20261203-C-trim.png',
     href: '/c/04010000',
     imageAlt: '維他奶優惠',
+    terms: '維他奶類（維他奶鈣思寳系列除外）買滿$50，送桂格袋裝燕麥片800克（任擇一款）。優惠以每張發票計算，送完即止。（換購貨品除外）',
     theme: 'yellow',
   },
   {
-    image: '/assets/src/HB-Food-Knorr-20261203-C.png',
+    image: '/assets/src/HB-Food-Knorr-20261203-C-trim.png',
     href: '/c/04060000',
-    imageAlt: '家樂牌 湯料優惠',
+    imageAlt: '家樂牌優惠',
+    terms: '全線家樂牌通心粉買滿$50，送 1) 亨氏鮮茄汁300克 2) 地捫紙盒裝粟米粒380克 3) 家樂牌純鮮清雞湯250毫升。數量有限，送完即止，優惠以每張發票計算。（贈品／換購品／大手入貨除外）',
     theme: 'navy',
   },
   {
-    image: '/assets/src/HB-Food-Greatwall-20261203-C.png',
+    image: '/assets/src/HB-Food-Greatwall-20261203-C-trim.png',
     href: '/promotions',
-    imageAlt: '長城葡萄酒 優惠',
+    imageAlt: '長城牌優惠',
+    terms: '全線長城牌火腿豬肉198G買6件，送 1) 超力炒米粉280G 2) 史雲生清雞湯（澳洲版）250ML。數量有限，送完即止。',
     theme: 'red',
   },
   {
-    image: '/assets/src/HB-Food-Garden-20261203-C.png',
+    image: '/assets/src/HB-Food-Garden-20261203-C-trim.png',
     href: '/c/04040000',
-    imageAlt: '嘉頓 麵包優惠',
+    imageAlt: '嘉頓優惠',
+    terms: '嘉頓餅乾產品加$1多1件；全線嘉頓餅乾產品買滿$40，送唯潔雅三層壓花抽取式面紙5包裝／嘉頓雙色忌廉威化77克（任擇一款）。數量有限，送完即止，優惠以每張發票計算。（贈品／換購品除外）',
     theme: 'yellow',
   },
-];
+].map((h) => Object.assign({}, h, { end: '30.12.2026' }));
 
 /* 瓷片：一级 5 个 + 二级前 11 个（与 PNS 首页类目宫格同构） */
 const l2Top = categories

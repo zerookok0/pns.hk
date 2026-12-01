@@ -1465,3 +1465,42 @@ body {
   overflow: hidden;
 }
 .pns-gift-bar .txt b { font-weight: 700; color: #b4551a; }
+
+
+/* 首页活动条款条（日期可控，不依赖图片内文字） */
+.pns-promo-terms {
+  margin: 12px 0 4px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: #eef4ff;
+  border: 1px solid #cfe0ff;
+  color: #2f4a8a;
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+.pns-promo-terms b { color: #d81f00; font-weight: 700; }
+.preview-gift-tip .end { color: #b06a3a; font-weight: 600; }
+@media (max-width: 767px) {
+  .pns-promo-terms { font-size: 12px; padding: 8px 10px; }
+}
+
+
+/* 轮播比例对齐裁切后的原站 banner（1308 x 636） */
+.pns-hero { aspect-ratio: 1308 / 636; }
+@media (max-width: 767px) { .pns-hero { aspect-ratio: 1308 / 636; } }
+
+/* 轮播条款条（随当前 banner 切换，日期为站点控制） */
+.pns-hero-terms {
+  margin: 10px 0 16px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: #eef4ff;
+  border: 1px solid #cfe0ff;
+  color: #2f4a8a;
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+.pns-hero-terms b { color: #d81f00; font-weight: 700; margin-right: 4px; }
+@media (max-width: 767px) {
+  .pns-hero-terms { font-size: 12px; padding: 8px 10px; }
+}

@@ -95,6 +95,8 @@
   </div>
 </section>
 
+<div class="pns-hero-terms" id="pns-hero-terms"></div>
+
 ${(data.promo7 || []).length
       ? `<section class="pns-section pns-promo7" style="--promo-label: '${data.promo7Label || '7折'}'">
   <div class="pns-section-head">
@@ -180,20 +182,39 @@ ${rails
 
     PNS.byId(tiles.length ? [] : []);
     rails.forEach((r) => PNS.byId(r.items));
-    initHero(hero.length);
+    initHero(hero);
   };
 
   /* ---------------- 轮播 ---------------- */
-  function initHero(n) {
+  function initHero(slides) {
+    const HERO = Array.isArray(slides) ? slides : [];
+    const n = HERO.length;
     const track = document.getElementById('pns-hero-track');
     const dots = document.getElementById('pns-hero-dots');
     if (!track || n < 1) return;
     let i = 0;
     let timer = null;
+    const paintTerms = () => {
+      const box = document.getElementById('pns-hero-terms');
+      if (!box) return;
+      const s = HERO[i] || {};
+      if (!s.terms && !s.end) {
+        box.innerHTML = '';
+        box.style.display = 'none';
+        return;
+      }
+      box.style.display = '';
+      box.innerHTML =
+        '<b>優惠期至 ' + PNS.esc(s.end || '') + '</b>' +
+        (s.terms ? '　' + PNS.esc(s.terms) : '') +
+        '　數量有限，售／送完即止。優惠以每張發票計算；贈品及換購品除外。受條款及細則約束。';
+    };
+
     const go = (k) => {
       i = (k + n) % n;
       track.style.transform = `translateX(-${i * 100}%)`;
       dots.querySelectorAll('button').forEach((b, idx) => b.classList.toggle('on', idx === i));
+      paintTerms();
     };
     const play = () => {
       stop();
@@ -231,6 +252,7 @@ ${rails
       },
       { passive: true }
     );
+    paintTerms();
     play();
   }
 
