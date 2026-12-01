@@ -81,7 +81,7 @@
         p.gift
           ? `<div class="pns-gift-bar"><span class="tag">滿贈</span><span class="txt"><b>${PNS.esc(
               p.gift.short || p.gift.desc
-            )}</b>　${PNS.esc(p.gift.long || '')}</span>${p.gift.end ? `<span class="end">至 ${PNS.esc(String(p.gift.end).slice(0, 10))}</span>` : ''}</div>`
+            )}</b>　${PNS.esc(p.gift.long || '')}</span>${p.gift.end ? `<span class="end">至 ${PNS.esc(PNS.dateCN(p.gift.end))}</span>` : ''}</div>`
           : ''
       }
     </div>

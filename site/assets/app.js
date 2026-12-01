@@ -24,6 +24,18 @@
   };
   /* 需要「HK$」字样的地方（免運費門檻等文案）用这个 */
   PNS.moneyHK = (cents) => PNS.money(cents).replace(/^(-\?)\$/, '$1HK$');
+  /* 日期显示：2026-12-30 → 12月30日（也兼容 30.12.2026 / 30/12/2026） */
+  PNS.dateCN = (v) => {
+    const s = String(v == null ? '' : v).trim();
+    let m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (m) return Number(m[2]) + '月' + Number(m[3]) + '日';
+    m = s.match(/^(\d{2})[./-](\d{2})[./-](\d{4})$/);
+    if (m) return Number(m[2]) + '月' + Number(m[1]) + '日';
+    m = s.match(/^(\d{1,2})月(\d{1,2})日?$/);
+    if (m) return Number(m[1]) + '月' + Number(m[2]) + '日';
+    return s;
+  };
+
   PNS.half = (listCents) => Math.round((Number(listCents) || 0) / 2);
   PNS.toCents = (hkd) => Math.round((Number(hkd) || 0) * 100);
 
@@ -215,7 +227,7 @@
     ${
       p.gift && (p.gift.short || p.gift.desc)
         ? `<div class="preview-gift-tip">🎁 ${p.gift.short || p.gift.desc}${
-            p.gift.end ? `　<span class="end">至 ${String(p.gift.end).replace(/^(\d{4})-(\d{2})-(\d{2})$/, '$3/$2/$1')}</span>` : ''
+            p.gift.end ? `　<span class="end">至 ${PNS.dateCN(p.gift.end)}</span>` : ''
           }</div>`
         : ''
     }

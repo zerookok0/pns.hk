@@ -205,7 +205,7 @@ ${rails
       }
       box.style.display = '';
       box.innerHTML =
-        '<b>優惠期至 ' + PNS.esc(s.end || '') + '</b>' +
+        '<b>優惠期至 ' + PNS.esc(PNS.dateCN(s.end)) + '</b>' +
         (s.terms ? '　' + PNS.esc(s.terms) : '') +
         '　數量有限，售／送完即止。優惠以每張發票計算；贈品及換購品除外。受條款及細則約束。';
     };
