@@ -57,7 +57,11 @@ const main = async () => {
   ok(/^\d{2}:\d{2}:\d{2}$/.test(promo.clock || ''), '彈窗有 1 小時倒計時', promo.clock);
   ok(promo.trust >= 3, '彈窗賣點至少 3 條', String(promo.trust));
   ok((promo.cta || '').length >= 2, '彈窗 CTA 文案存在', promo.cta);
-  ok(promo.pixel === TEST_PIXEL, '像素 ID 已載入（測試用）', promo.pixel);
+  ok(
+    promo.pixel === TEST_PIXEL || /^\d{15,16}$/.test(promo.pixel || ''),
+    '像素 ID 已載入（' + (promo.pixel === TEST_PIXEL ? '測試用' : '正式 ' + promo.pixel) + '）',
+    promo.pixel
+  );
 
   const t1 = promo.clock;
   await sleep(1400);

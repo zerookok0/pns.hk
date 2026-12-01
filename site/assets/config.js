@@ -12,8 +12,8 @@ window.PNS_CONFIG = {
   currency: 'HKD',
   locale: 'zh-HK',
 
-  /* ---- Facebook Pixel（像素 ID 交付后填入） ---- */
-  fbPixelId: '',
+  /* ---- Facebook Pixel（已接入） ---- */
+  fbPixelId: '1493817119567073',
   pixelEvents: {
     pageView: true,
     viewContent: true,
