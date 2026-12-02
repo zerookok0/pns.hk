@@ -1,0 +1,734 @@
+{
+ "byCode": {
+  "11153": {
+   "code": "",
+   "totalCount": 8,
+   "averageRating": 0,
+   "distribution": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0
+   },
+   "reviews": [
+    {
+     "alias": "k**",
+     "rating": 4,
+     "date": "2023-01-20",
+     "text": "",
+     "like": 0,
+     "status": ""
+    },
+    {
+     "alias": "Y**",
+     "rating": 4,
+     "date": "2022-10-08",
+     "text": "",
+     "like": 0,
+     "status": ""
+    },
+    {
+     "alias": "Y**",
+     "rating": 3,
+     "date": "2022-09-22",
+     "text": "",
+     "like": 0,
+     "status": ""
+    },
+    {
+     "alias": "S**",
+     "rating": 3,
+     "date": "2022-08-31",
+     "text": "",
+     "like": 0,
+     "status": ""
+    }
+   ]
+  },
+  "106680": {
+   "code": "106680",
+   "totalCount": 1,
+   "averageRating": 4,
+   "distribution": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 1,
+    "5": 0
+   },
+   "reviews": [
+    {
+     "alias": "A**",
+     "rating": 4,
+     "date": "2022-10-20",
+     "text": "",
+     "like": 0,
+     "status": ""
+    }
+   ]
+  },
+  "120712": {
+   "code": "120712",
+   "totalCount": 14,
+   "averageRating": 4.29,
+   "distribution": {
+    "1": 2,
+    "2": 0,
+    "3": 0,
+    "4": 2,
+    "5": 10
+   },
+   "reviews": [
+    {
+     "alias": "C**",
+     "rating": 5,
+     "date": "2026-05-09",
+     "text": "",
+     "like": 0,
+     "status": "APPROVED"
+    },
+    {
+     "alias": "O**",
+     "rating": 5,
+     "date": "2026-01-26",
+     "text": "expensive",
+     "like": 0,
+     "status": "APPROVED"
+    },
+    {
+     "alias": "B**",
+     "rating": 4,
+     "date": "2025-08-09",
+     "text": "",
+     "like": 0,
+     "status": "APPROVED"
+    },
+    {
+     "alias": "A**",
+     "rating": 5,
+     "date": "2024-07-22",
+     "text": "配麵包食一流！",
+     "like": 0,
+     "status": "APPROVED"
+    }
+   ]
+  },
+  "121349": {
+   "code": "121349",
+   "totalCount": 61,
+   "averageRating": 4.77,
+   "distribution": {
+    "1": 1,
+    "2": 0,
+    "3": 3,
+    "4": 4,
+    "5": 53
+   },
+   "reviews": [
+    {
+     "alias": "S**",
+     "rating": 5,
+     "date": "2025-05-15",
+     "text": "very good for floor cleansing on ceramic tiles.",
+     "like": 0,
+     "status": "APPROVED"
+    },
+    {
+     "alias": "C**",
+     "rating": 5,
+     "date": "2025-06-07",
+     "text": "用了10多年，濕街磚地板不會滑，很安全，清潔效能很高。",
+     "like": 0,
+     "status": "APPROVED"
+    },
+    {
+     "alias": "M**",
+     "rating": 5,
+     "date": "2025-04-03",
+     "text": "喜歡此產品唔會對寵物有太大傷害。",
+     "like": 0,
+     "status": "APPROVED"
+    },
+    {
+     "alias": "J**",
+     "rating": 3,
+     "date": "2024-07-05",
+     "text": "完整包裝。",
+     "like": 0,
+     "status": "APPROVED"
+    }
+   ]
+  },
+  "126335": {
+   "code": "126335",
+   "totalCount": 2,
+   "averageRating": 5,
+   "distribution": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 2
+   },
+   "reviews": [
+    {
+     "alias": "S**",
+     "rating": 5,
+     "date": "2024-03-11",
+     "text": "",
+     "like": 0,
+     "status": ""
+    },
+    {
+     "alias": "P**",
+     "rating": 5,
+     "date": "2024-02-06",
+     "text": "",
+     "like": 0,
+     "status": ""
+    }
+   ]
+  },
+  "134649": {
+   "code": "134649",
+   "totalCount": 12,
+   "averageRating": 4.75,
+   "distribution": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 3,
+    "5": 9
+   },
+   "reviews": [
+    {
+     "alias": "Y**",
+     "rating": 5,
+     "date": "2026-08-30",
+     "text": "",
+     "like": 0,
+     "status": "APPROVED"
+    },
+    {
+     "alias": "s**",
+     "rating": 5,
+     "date": "2026-08-23",
+     "text": "",
+     "like": 0,
+     "status": "APPROVED"
+    },
+    {
+     "alias": "W**",
+     "rating": 5,
+     "date": "2026-05-22",
+     "text": "",
+     "like": 0,
+     "status": "APPROVED"
+    },
+    {
+     "alias": "J**",
+     "rating": 5,
+     "date": "2025-10-27",
+     "text": "",
+     "like": 0,
+     "status": "APPROVED"
+    }
+   ]
+  },
+  "136798": {
+   "code": "",
+   "totalCount": 0,
+   "averageRating": 0,
+   "distribution": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0
+   },
+   "reviews": []
+  },
+  "143523": {
+   "code": "143523",
+   "totalCount": 1,
+   "averageRating": 5,
+   "distribution": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1
+   },
+   "reviews": [
+    {
+     "alias": "L**",
+     "rating": 5,
+     "date": "2026-01-14",
+     "text": "",
+     "like": 0,
+     "status": "APPROVED"
+    }
+   ]
+  },
+  "154271": {
+   "code": "",
+   "totalCount": 5,
+   "averageRating": 0,
+   "distribution": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0
+   },
+   "reviews": [
+    {
+     "alias": "W**",
+     "rating": 3,
+     "date": "2022-12-09",
+     "text": "",
+     "like": 0,
+     "status": ""
+    },
+    {
+     "alias": "E**",
+     "rating": 4,
+     "date": "2022-11-10",
+     "text": "",
+     "like": 0,
+     "status": ""
+    },
+    {
+     "alias": "c**",
+     "rating": 3,
+     "date": "2022-10-11",
+     "text": "",
+     "like": 0,
+     "status": ""
+    },
+    {
+     "alias": "A**",
+     "rating": 5,
+     "date": "2022-09-27",
+     "text": "",
+     "like": 0,
+     "status": ""
+    }
+   ]
+  },
+  "166926": {
+   "code": "166926",
+   "totalCount": 35,
+   "averageRating": 4.77,
+   "distribution": {
+    "1": 1,
+    "2": 0,
+    "3": 0,
+    "4": 4,
+    "5": 30
+   },
+   "reviews": [
+    {
+     "alias": "C**",
+     "rating": 5,
+     "date": "2026-07-19",
+     "text": "",
+     "like": 0,
+     "status": "APPROVED"
+    },
+    {
+     "alias": "k**",
+     "rating": 4,
+     "date": "2026-07-08",
+     "text": "",
+     "like": 0,
+     "status": "APPROVED"
+    },
+    {
+     "alias": "k**",
+     "rating": 5,
+     "date": "2026-06-18",
+     "text": "",
+     "like": 0,
+     "status": "APPROVED"
+    },
+    {
+     "alias": "F**",
+     "rating": 5,
+     "date": "2026-06-16",
+     "text": "",
+     "like": 0,
+     "status": "APPROVED"
+    }
+   ]
+  },
+  "198299": {
+   "code": "198299",
+   "totalCount": 2,
+   "averageRating": 5,
+   "distribution": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 2
+   },
+   "reviews": [
+    {
+     "alias": "W**",
+     "rating": 5,
+     "date": "2024-05-08",
+     "text": "",
+     "like": 0,
+     "status": ""
+    },
+    {
+     "alias": "C**",
+     "rating": 5,
+     "date": "2022-12-26",
+     "text": "",
+     "like": 0,
+     "status": ""
+    }
+   ]
+  },
+  "339166": {
+   "code": "339166",
+   "totalCount": 25,
+   "averageRating": 4.88,
+   "distribution": {
+    "1": 0,
+    "2": 0,
+    "3": 1,
+    "4": 1,
+    "5": 23
+   },
+   "reviews": [
+    {
+     "alias": "p**",
+     "rating": 5,
+     "date": "2026-06-06",
+     "text": "",
+     "like": 0,
+     "status": "APPROVED"
+    },
+    {
+     "alias": "p**",
+     "rating": 5,
+     "date": "2026-05-28",
+     "text": "",
+     "like": 0,
+     "status": "APPROVED"
+    },
+    {
+     "alias": "p**",
+     "rating": 5,
+     "date": "2026-05-18",
+     "text": "",
+     "like": 0,
+     "status": "APPROVED"
+    },
+    {
+     "alias": "p**",
+     "rating": 5,
+     "date": "2026-05-11",
+     "text": "",
+     "like": 0,
+     "status": "APPROVED"
+    }
+   ]
+  },
+  "345766": {
+   "code": "",
+   "totalCount": 2,
+   "averageRating": 0,
+   "distribution": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0
+   },
+   "reviews": [
+    {
+     "alias": "W**",
+     "rating": 5,
+     "date": "2022-10-21",
+     "text": "",
+     "like": 0,
+     "status": ""
+    },
+    {
+     "alias": "W**",
+     "rating": 5,
+     "date": "2022-10-21",
+     "text": "",
+     "like": 0,
+     "status": ""
+    }
+   ]
+  },
+  "352563": {
+   "code": "",
+   "totalCount": 0,
+   "averageRating": 0,
+   "distribution": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0
+   },
+   "reviews": []
+  },
+  "354577": {
+   "code": "",
+   "totalCount": 1,
+   "averageRating": 5,
+   "distribution": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1
+   },
+   "reviews": [
+    {
+     "alias": "M**",
+     "rating": 5,
+     "date": "2016-02-15",
+     "text": "",
+     "like": 0,
+     "status": ""
+    }
+   ]
+  },
+  "358689": {
+   "code": "358689",
+   "totalCount": 20,
+   "averageRating": 4.75,
+   "distribution": {
+    "1": 0,
+    "2": 0,
+    "3": 1,
+    "4": 3,
+    "5": 16
+   },
+   "reviews": [
+    {
+     "alias": "M**",
+     "rating": 5,
+     "date": "2024-04-26",
+     "text": "",
+     "like": 0,
+     "status": ""
+    },
+    {
+     "alias": "L**",
+     "rating": 5,
+     "date": "2024-04-20",
+     "text": "已多次回购了。叻沙汁非常好吃。而且椰汁粉分开包装，可根据自己喜好决定加入多少。\n",
+     "like": 0,
+     "status": ""
+    },
+    {
+     "alias": "n**",
+     "rating": 4,
+     "date": "2024-02-12",
+     "text": "",
+     "like": 0,
+     "status": ""
+    },
+    {
+     "alias": "F**",
+     "rating": 5,
+     "date": "2024-02-01",
+     "text": "",
+     "like": 0,
+     "status": ""
+    }
+   ]
+  },
+  "368510": {
+   "code": "",
+   "totalCount": 0,
+   "averageRating": 0,
+   "distribution": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0
+   },
+   "reviews": []
+  },
+  "391875": {
+   "code": "391875",
+   "totalCount": 48,
+   "averageRating": 4.71,
+   "distribution": {
+    "1": 2,
+    "2": 0,
+    "3": 2,
+    "4": 2,
+    "5": 42
+   },
+   "reviews": [
+    {
+     "alias": "w**",
+     "rating": 4,
+     "date": "2026-05-26",
+     "text": "",
+     "like": 0,
+     "status": "APPROVED"
+    },
+    {
+     "alias": "H**",
+     "rating": 5,
+     "date": "2026-05-17",
+     "text": "",
+     "like": 0,
+     "status": "APPROVED"
+    },
+    {
+     "alias": "J**",
+     "rating": 5,
+     "date": "2026-04-29",
+     "text": "",
+     "like": 0,
+     "status": "APPROVED"
+    },
+    {
+     "alias": "K**",
+     "rating": 4,
+     "date": "2026-04-24",
+     "text": "",
+     "like": 0,
+     "status": "APPROVED"
+    }
+   ]
+  },
+  "396527": {
+   "code": "",
+   "totalCount": 0,
+   "averageRating": 0,
+   "distribution": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0
+   },
+   "reviews": []
+  },
+  "414437": {
+   "code": "414437",
+   "totalCount": 7,
+   "averageRating": 4.71,
+   "distribution": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 2,
+    "5": 5
+   },
+   "reviews": [
+    {
+     "alias": "豈**",
+     "rating": 5,
+     "date": "2023-12-20",
+     "text": "",
+     "like": 0,
+     "status": ""
+    },
+    {
+     "alias": "C**",
+     "rating": 4,
+     "date": "2023-10-27",
+     "text": "",
+     "like": 0,
+     "status": ""
+    },
+    {
+     "alias": "p**",
+     "rating": 5,
+     "date": "2023-10-03",
+     "text": "",
+     "like": 0,
+     "status": ""
+    },
+    {
+     "alias": "A**",
+     "rating": 4,
+     "date": "2023-09-29",
+     "text": "",
+     "like": 0,
+     "status": ""
+    }
+   ]
+  },
+  "490647": {
+   "code": "",
+   "totalCount": 16,
+   "averageRating": 4.69,
+   "distribution": {
+    "1": 1,
+    "2": 0,
+    "3": 0,
+    "4": 1,
+    "5": 14
+   },
+   "reviews": [
+    {
+     "alias": "J**",
+     "rating": 4,
+     "date": "2024-01-28",
+     "text": "回購",
+     "like": 0,
+     "status": ""
+    },
+    {
+     "alias": "Y**",
+     "rating": 5,
+     "date": "2024-01-02",
+     "text": "",
+     "like": 0,
+     "status": ""
+    },
+    {
+     "alias": "Y**",
+     "rating": 5,
+     "date": "2023-11-28",
+     "text": "",
+     "like": 0,
+     "status": ""
+    },
+    {
+     "alias": "Y**",
+     "rating": 5,
+     "date": "2023-10-31",
+     "text": "",
+     "like": 0,
+     "status": ""
+    }
+   ]
+  },
+  "803368": {
+   "code": "",
+   "totalCount": 0,
+   "averageRating": 0,
+   "distribution": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0
+   },
+   "reviews": []
+  }
+ },
+ "generatedAt": "2026-12-02T02:17:41.694Z",
+ "source": "Wayback archived api.pns.hk paginatedReviews snapshots",
+ "count": 22
+}

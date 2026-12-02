@@ -125,7 +125,26 @@ const main = async () => {
   ok((pdp.title || '').trim() === PNAME, '商品標題正確', `${pdp.title} ⇄ ${PNAME}`);
   ok(num(pdp.now) > 0, '詳情頁售價正常顯示（原站價）', `${pdp.now}`);
   ok(pdp.stars >= 4, '星級評分渲染', String(pdp.stars));
-  ok(pdp.reviews >= 3, '評價列表渲染', String(pdp.reviews));
+  /* 评价区不再展示编造内容：只校验「有真实数据时渲染真实分布 / 无数据时给出说明」 */
+  const rv = await b.eval(`
+    document.querySelectorAll('.pns-promo-mask').forEach(e=>e.remove());
+    const tab = document.querySelector('[data-tab="review"]');
+    if (tab) tab.click();
+    await new Promise(r => setTimeout(r, 700));
+    const pane = document.querySelector('[data-pane="review"]');
+    return {
+      tab: tab ? tab.textContent.trim() : '',
+      distBars: document.querySelectorAll('[data-pane="review"] .pns-rating-dist .r').length,
+      note: !!document.querySelector('.pns-review-note'),
+      fakeItems: document.querySelectorAll('[data-pane="review"] .pns-review').length,
+      text: pane ? pane.innerText.replace(/\\n+/g, ' ') : '',
+    };`);
+  ok(
+    rv.distBars > 0 || rv.note,
+    '評價區顯示真實星級分佈或明確說明',
+    `${rv.tab} | dist=${rv.distBars} note=${rv.note}`
+  );
+  ok(rv.fakeItems === 0 || rv.distBars > 0, '未展示編造評價內容', `items=${rv.fakeItems}`);
   ok(pdp.tabs === 3, '三個 tab（詳情 / 規格 / 評價）', String(pdp.tabs));
   ok(pdp.related >= 8, '相關推薦渲染', String(pdp.related));
   ok(pdp.bar >= 1, '庫存 / 活動進度條存在');

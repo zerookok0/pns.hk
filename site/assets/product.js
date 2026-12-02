@@ -18,8 +18,7 @@
     document.title = `${p.name}｜PNS 網購`;
     const promoPct = p.promo ? Math.round(((p.promo.total - p.promo.left) / p.promo.total) * 100) : 0;
     const stockPct = Math.max(8, Math.min(100, Math.round((p.stock / 260) * 100)));
-    const reviews = PNS.reviews(p, 6);
-    const dist = PNS.ratingDist(p);
+    const starRow = (r) => PNS.stars(r);
     const related = siblings.filter((x) => x.id !== p.id).slice(0, 10);
 
     const badgeMap = {
@@ -155,34 +154,12 @@
 </div>
 
 <div class="pns-tabpane" data-pane="review">
-  <div class="pns-reviews">
+  <div class="pns-reviews pns-reviews-plain">
     <div class="pns-rating-big">
       <div class="n">${Number(p.rating).toFixed(1)}</div>
       <div class="pns-stars" style="justify-content:center;margin:8px 0">${PNS.stars(p.rating)}</div>
       <div class="c">${p.reviews} 個評價</div>
-      <div class="pns-rating-dist">
-        ${dist
-          .map(
-            (d) =>
-              `<div class="r"><span>${d.star} 星</span><span class="pns-bar"><i style="width:${d.pct}%"></i></span><span>${d.pct}%</span></div>`
-          )
-          .join('')}
-      </div>
-    </div>
-    <div>
-      ${reviews
-        .map(
-          (r) => `<div class="pns-review">
-        <div class="pns-review-head">
-          <span class="who">${PNS.esc(r.who)}</span>
-          <span class="pns-stars">${PNS.stars(r.star)}</span>
-          <span class="when">${r.when}</span>
-        </div>
-        <p>${PNS.esc(r.text)}</p>
-        <div class="meta">${r.verified ? '✓ 已驗證購買' : '未驗證'} · ${r.helpful} 人覺得有幫助</div>
-      </div>`
-        )
-        .join('')}
+      <p class="pns-review-note">評價內容暫未提供</p>
     </div>
   </div>
 </div>
@@ -198,26 +175,50 @@
     PNS.byId([p].concat(siblings));
     if (PNS.fixImages) PNS.fixImages();
 
-    /* 评价：用全站评价库（data/reviews.json）填充，星级分布按真实评分推导 */
-    PNS.loadJSON('/data/reviews.json').then((rv) => {
-      const list = rv && rv.byId && rv.byId[p.id];
-      if (!Array.isArray(list) || !list.length) return;
-      const box = document.querySelector('[data-pane="review"] .pns-reviews > div:last-child');
-      if (!box) return;
-      box.innerHTML = list
-        .map(
-          (r) => `<div class="pns-review">
+    /* 评价：只显示源站真实数据（data/reviews-real.json 来自源站评价接口快照）。
+       没有真实数据的商品，只显示评分与评价数量，不编造内容。 */
+    PNS.loadJSON('/data/reviews-real.json')
+      .then((rr) => {
+        const real = rr && rr.byCode ? rr.byCode[String(p.id)] : null;
+        if (!real) return;
+        const box = document.querySelector('[data-pane="review"] .pns-rating-big');
+        if (!box) return;
+        const dist = real.distribution || {};
+        const total = Number(real.totalCount) || 0;
+        const sum = ['5', '4', '3', '2', '1'].reduce((n, k) => n + (Number(dist[k]) || 0), 0);
+        const bars = ['5', '4', '3', '2', '1']
+          .map((star) => {
+            const c = Number(dist[star]) || 0;
+            const pct = sum ? Math.round((c / sum) * 100) : 0;
+            return `<div class="r"><span>${star} 星</span><span class="pns-bar"><i style="width:${pct}%"></i></span><span>${c}</span></div>`;
+          })
+          .join('');
+        const withText = (real.reviews || []).filter((r) => r.text);
+        const list = withText
+          .map(
+            (r) => `<div class="pns-review">
         <div class="pns-review-head">
-          <span class="who">${PNS.esc(r.n)}</span>
-          <span class="pns-stars">${PNS.stars(r.r)}</span>
-          <span class="when">${PNS.esc(r.d)}</span>
+          <span class="who">${PNS.esc(r.alias || '')}</span>
+          <span class="pns-stars">${PNS.stars(r.rating)}</span>
+          <span class="when">${PNS.esc(r.date || '')}</span>
         </div>
-        <p>${PNS.esc(r.t)}</p>
-        <div class="meta">${r.v ? '✓ 已驗證購買' : '未驗證'} · ${r.h} 人覺得有幫助</div>
+        <p>${PNS.esc(r.text)}</p>
+        <div class="meta">${r.like ? r.like + ' 人覺得有幫助' : ''}</div>
       </div>`
-        )
-        .join('');
-    });
+          )
+          .join('');
+        box.classList.remove('pns-rating-big');
+        box.classList.add('pns-reviews-real');
+        box.innerHTML =
+          `<div class="pns-rating-big-inline">
+             <div class="n">${(Number(real.averageRating) || Number(p.rating)).toFixed(2)}</div>
+             <div class="c">${total} 個評價</div>
+           </div>
+           <div class="pns-rating-dist">${bars}</div>` +
+          (list ? `<div class="pns-review-list">${list}</div>` : '');
+      })
+      .catch(() => {});
+
     bind(p);
     try {
       PNS.pixel && PNS.pixel.viewContent && PNS.pixel.viewContent(p);
