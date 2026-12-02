@@ -104,9 +104,16 @@ ${(data.promo7 || []).length
     <span class="sub">精選 ${data.promo7.length} 款 · 全單免運 · 當日送達</span>
     <a class="more" href="/promotions">睇全部 ${PNS.layout.icon('chevron')}</a>
   </div>
-  <div class="pns-grid pns-promo7-grid">
+  <div class="pns-grid pns-promo7-grid" id="pns-promo7-grid">
     ${data.promo7.map((p) => PNS.card(p)).join('')}
   </div>
+  ${
+    data.promo7.length > 10
+      ? `<div class="pns-promo7-more"><button class="pns-promo7-toggle" id="pns-promo7-toggle" aria-expanded="false">展開全部（另有 ${
+          data.promo7.length - 10
+        } 款）</button></div>`
+      : ''
+  }
 </section>`
       : ''}
 
@@ -183,7 +190,31 @@ ${rails
     PNS.byId(tiles.length ? [] : []);
     rails.forEach((r) => PNS.byId(r.items));
     initHero(hero);
+    bindPromoToggle(data.promo7 ? data.promo7.length : 0);
   };
+
+  /* 引流专区：默认只显示前 10 款，其余折叠可展开 */
+  function bindPromoToggle(total) {
+    const grid = document.getElementById('pns-promo7-grid');
+    const btn = document.getElementById('pns-promo7-toggle');
+    if (!grid || !btn || total <= 10) return;
+    const hidden = total - 10;
+    let open = false;
+    const paint = () => {
+      grid.classList.toggle('pns-promo7-collapsed', !open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? '收起（只睇前 10 款）' : `展開全部（另有 ${hidden} 款）`;
+      if (!open) {
+        const first = grid.querySelector('.pns-card');
+        if (first) first.scrollIntoView({ block: 'nearest' });
+      }
+    };
+    btn.addEventListener('click', () => {
+      open = !open;
+      paint();
+    });
+    paint();
+  }
 
   /* ---------------- 轮播 ---------------- */
   function initHero(slides) {

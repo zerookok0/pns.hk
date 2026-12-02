@@ -371,6 +371,18 @@ if (!USE_REAL) {
   }
 }
 
+/* ---- 下架商品：从整站移除（分类 / 搜索 / 引流都不再出现） ---- */
+const REMOVED_FILE = path.join(ROOT, 'data', 'removed.json');
+if (fs.existsSync(REMOVED_FILE)) {
+  const removed = new Set((JSON.parse(fs.readFileSync(REMOVED_FILE, 'utf8')).ids || []).map(String));
+  const before = products.length;
+  for (let i = products.length - 1; i >= 0; i--) {
+    if (removed.has(String(products[i].id))) products.splice(i, 1);
+  }
+  if (promo7) promo7 = promo7.filter((p) => !removed.has(String(p.id)));
+  console.log('[gen] 下架', before - products.length, '款：', [...removed].join(', '));
+}
+
 fs.mkdirSync(DATA, { recursive: true });
 fs.mkdirSync(path.join(DATA, 'cat'), { recursive: true });
 const write = (name, obj) => fs.writeFileSync(path.join(DATA, name), JSON.stringify(obj), 'utf8');
