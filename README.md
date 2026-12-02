@@ -243,6 +243,21 @@ git -c http.proxy=http://127.0.0.1:7890 -c http.version=HTTP/1.1 push -u origin 
 
 > 日常再推送：`git -c http.proxy=http://127.0.0.1:7890 push`（憑據由 Windows 的 Git Credential Manager 保管）。
 
+### 部署自檢（已在乾淨檢出上驗證）
+
+`scripts/test-clean-build.mjs` 會把倉庫跟蹤的檔案複製到空目錄，重跑一次構建，用來確認
+「Cloudflare 拉下代碼 → npm run build」這條路徑不會因為缺少檔案而失敗：
+
+```
+跟蹤檔案 2498 個 / 150.1 MB
+[build] dist ready: 2249 files, 129.1 MB
+index.html / checkout.html / order/index.html / assets/base.css / data/home.json
+/ data/reviews-real.json / _headers / _redirects / bp/connector.js  → 全部存在
+最大單檔 data/catalog.json 1.28 MB（Pages 上限 25 MB）
+```
+
+> 結論：倉庫本身可以乾淨構建，構建**不需要** `raw/` 目錄（`raw/` 只給抓取腳本用，已 gitignore）。
+
 ### Pages 項目設定
 
 | 設定項 | 值 |
@@ -250,8 +265,7 @@ git -c http.proxy=http://127.0.0.1:7890 -c http.version=HTTP/1.1 push -u origin 
 | Framework preset | `None` |
 | Build command | `npm run build` |
 | Build output directory | `dist` |
-| Node version | `22`（環境變數 `NODE_VERSION=22`，倉庫裏也有 `.nvmrc`） |
-| Functions directory | `functions/`（預設） |
+| Node version | `22`（環境變數 `NODE_VERSION=22`，倉庫裏也有 `.nvmrc`） || Functions directory | `functions/`（預設） |
 
 可選環境變數（Pages → Settings → Environment variables）：
 
