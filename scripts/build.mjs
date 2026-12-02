@@ -123,6 +123,43 @@ const main = () => {
     n++;
   }
 
+  // ---- 资源版本化：给 HTML/CSS 里的 /assets/*.js|css 加 ?v=BUILD_ID ----
+  // 目的：避免用户浏览器拿到「新的 HTML + 旧的 JS」这种混合缓存，导致页面卡在加载态。
+  // 注意：/bp/ 下是契约要求的接管包，绝对不动。
+  const buildId =
+    (process.env.BUILD_ID || '').trim() ||
+    new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '');
+  const stampFile = (file) => {
+    let s = fs.readFileSync(file, 'utf8');
+    const before = s;
+    const bump = (m, p1, name) => `${p1}="/assets/${name}?v=${buildId}"`;
+    if (file.endsWith('.html')) {
+      s = s.replace(/(src|href)="\/assets\/([^"?#]+\.(?:js|css))"/g, bump);
+    } else if (file.endsWith('.css')) {
+      s = s.replace(/url\((['"]?)(?:\.\/)?([a-zA-Z0-9._-]+\.(?:css|woff2?|svg|png|jpg))(['"]?)\)/g,
+        (m, q1, name, q2) => `url(${q1}${name}?v=${buildId}${q2})`);
+    }
+    if (s !== before) {
+      fs.writeFileSync(file, s);
+      return true;
+    }
+    return false;
+  };
+  let stamped = 0;
+  const stampWalk = (p) => {
+    for (const e of fs.readdirSync(p, { withFileTypes: true })) {
+      const f = path.join(p, e.name);
+      if (e.isDirectory()) {
+        if (e.name === 'bp') continue; // 契约包不动
+        stampWalk(f);
+      } else if (/\.(html|css)$/.test(e.name)) {
+        if (stampFile(f)) stamped++;
+      }
+    }
+  };
+  stampWalk(DIST);
+  console.log(`[build] 资源版本化 BUILD_ID=${buildId}，改写 ${stamped} 个文件`);
+
   const s = stat(DIST);
   console.log(`[build] 复制文件 ${n} 个，类目页 ${catCount} 个`);
   console.log(`[build] dist ready: ${s.files} files, ${s.bytes} MB`);
